@@ -83,7 +83,7 @@ await test("product IDs are unique and sections exist", () => {
 
 await test("every product photo file exists", async () => {
   for (const p of K.products.filter((x) => x.photo)) {
-    for (const f of [p.photo.w320, p.photo.w640, p.photo.jpg]) await access(path.join(root, f));
+    for (const f of [p.photo.small, p.photo.large, p.photo.jpg]) await access(path.join(root, f));
   }
 });
 

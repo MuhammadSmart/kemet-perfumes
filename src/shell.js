@@ -10,7 +10,7 @@
 //   (The homepage hero comes from <template id="shell-home">; unknown pages get
 //   only the header.)
 (function () {
-  var H = __SHELL_HEAD__; // { hero: {mobile, desktop}, photos: {id: [w320, w640]} }
+  var H = __SHELL_HEAD__; // { hero: {mobile, desktop}, photos: {id: [small, large, smallW, largeW]} }
 
   // Shim: the original host (Instinct Files) injected this object; the page-kit
   // runtime in main.js still reads it.
@@ -35,7 +35,7 @@
     preload({ href: H.hero.desktop, type: "image/webp", media: "(min-width: 720px)", fetchpriority: "high" });
   } else if (id && H.photos.hasOwnProperty(id)) {
     var ph = H.photos[id];
-    preload({ href: ph[1], imagesrcset: ph[0] + " 320w, " + ph[1] + " 640w", imagesizes: "(min-width: 900px) 46vw, 100vw", type: "image/webp", fetchpriority: "high" });
+    preload({ href: ph[1], imagesrcset: ph[0] + " " + ph[2] + "w, " + ph[1] + " " + ph[3] + "w", imagesizes: "(min-width: 900px) 46vw, 100vw", type: "image/webp", fetchpriority: "high" });
   }
 })();
 //#body
@@ -83,7 +83,7 @@
     var size = r.size && prices[r.size] ? r.size : p[5];
     var price = prices[size];
     var media = photo
-      ? '<picture><source type="image/webp" srcset="' + esc(photo[0]) + " 320w, " + esc(photo[1]) + ' 640w" sizes="(min-width: 900px) 46vw, 100vw">' +
+      ? '<picture><source type="image/webp" srcset="' + esc(photo[0]) + " " + photo[4] + "w, " + esc(photo[1]) + " " + photo[5] + 'w" sizes="(min-width: 900px) 46vw, 100vw">' +
         '<img src="' + esc(photo[2]) + '" alt="' + esc(photo[3]) + '" width="640" height="853" loading="eager" decoding="async" fetchpriority="high"></picture>'
       : "";
     return '<main id="main" class="pdp"><div class="wrap">' +

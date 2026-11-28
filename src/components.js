@@ -228,11 +228,16 @@ function ProductImage(props) {
   if (!p.photo || failed) {
     return h(ProductArt, { product: p, label: props.alt ? props.alt : "", suffix: "-" + (props.size || "card") });
   }
-  var sizes = props.size === "large" ? "(min-width: 900px) 46vw, 100vw" : props.size === "thumb" ? "64px" : "(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 46vw";
+  // Cards fill about 46% of a phone's width. Telling the browser 30vw makes phones
+  // (2-3x screens) take the small copy, still sharp at 2x, instead of the large one:
+  // a third of the download for every card.
+  var sizes = props.size === "large" ? "(min-width: 900px) 46vw, 100vw" : props.size === "thumb" ? "64px" : "(min-width: 1024px) 22vw, 30vw";
+  var ph = p.photo;
   return h("picture", null,
-    h("source", { type: "image/webp", srcSet: p.photo.w320 + " 320w, " + p.photo.w640 + " 640w", sizes: sizes }),
+    h("source", { type: "image/webp", srcSet: ph.small + " " + ph.smallW + "w, " + ph.large + " " + ph.largeW + "w", sizes: sizes }),
     h("img", {
-      src: p.photo.jpg, alt: props.alt || "", width: 640, height: 853,
+      src: ph.jpg, alt: props.alt || "", width: 640, height: 853,
+      style: ph.preview ? { backgroundImage: "url(" + ph.preview + ")", backgroundSize: "cover" } : undefined,
       loading: props.priority ? "eager" : "lazy", decoding: "async",
       fetchpriority: props.priority ? "high" : undefined,
       onError: function () { setFailed(true); }

@@ -130,7 +130,7 @@ export async function buildShell(root) {
     products[p.id] = [
       p.name,
       p.section,
-      p.photo ? [p.photo.w320, p.photo.w640, p.photo.jpg, A.photoAlt(p)] : 0,
+      p.photo ? [p.photo.small, p.photo.large, p.photo.jpg, A.photoAlt(p), p.photo.smallW, p.photo.largeW] : 0,
       p.sized ? 1 : 0,
       p.desc === A.GENERIC_DESC ? 0 : p.desc,
       A.defaultSize(p),
@@ -147,7 +147,7 @@ export async function buildShell(root) {
     artBg: A.ART_BG,
   };
   const head = { hero: { mobile: A.HERO_PHOTO.mobile, desktop: A.HERO_PHOTO.desktop }, photos: {} };
-  for (const p of A.products) if (p.photo) head.photos[p.id] = [p.photo.w320, p.photo.w640];
+  for (const p of A.products) if (p.photo) head.photos[p.id] = [p.photo.small, p.photo.large, p.photo.smallW, p.photo.largeW];
   const a = A.ANALYTICS;
   const analyticsTag = a.umamiWebsiteId
     ? `<script defer src="${esc(a.scriptSrc)}" data-website-id="${esc(a.umamiWebsiteId)}" data-auto-track="false"` +
