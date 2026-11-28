@@ -90,7 +90,7 @@ async function loadApp(root) {
   const files = ["runtime.js", "catalog.js", "lib.js", "analytics.js", "art.js", "components.js", "pages.js"];
   let code = "";
   for (const f of files) code += (await read("src/" + f)) + "\n";
-  code += ";globalThis.__app = { h, Header, HomePage, Breadcrumbs, products, SECTIONS, SCENT_FAMILIES, ANALYTICS, SITE_URL, SHOP_ADDRESS, SHOP_MAPS_URL, WA_NUMBER, PRICE_TIERS, STD_PRICE, PERFUME_SIZES, GENERIC_DESC, HERO_PHOTO, ART_BG, priceLabel, sizeInfo, sizeKeys, isSizeAvailable, defaultSize, photoAlt, toAr, productsIn };";
+  code += ";globalThis.__app = { h, Header, HomePage, Breadcrumbs, products, SECTIONS, SCENT_FAMILIES, ANALYTICS, SITE_URL, SHOP_ADDRESS, SHOP_MAPS_URL, WA_NUMBER, PRICE_TIERS, STD_PRICE, PERFUME_SIZES, GENERIC_DESC, HERO_PHOTO, ART_BG, CARD_SIZES, FEATURED_IDS, priceLabel, sizeInfo, sizeKeys, isSizeAvailable, defaultSize, photoAlt, toAr, productsIn };";
   vm.runInContext(code, sandbox);
   return sandbox.__app;
 }
@@ -146,8 +146,14 @@ export async function buildShell(root) {
     products, sections, sizeLabels, total: countLabel(A.products.length),
     artBg: A.ART_BG,
   };
-  const head = { hero: { mobile: A.HERO_PHOTO.mobile, desktop: A.HERO_PHOTO.desktop }, photos: {} };
+  const head = { hero: { mobile: A.HERO_PHOTO.mobile, desktop: A.HERO_PHOTO.desktop }, photos: {}, cardSizes: A.CARD_SIZES, first: {} };
   for (const p of A.products) if (p.photo) head.photos[p.id] = [p.photo.small, p.photo.large, p.photo.smallW, p.photo.largeW];
+  // The first cards of each collection page (and the homepage picks), so their photos
+  // start downloading with the page instead of after main.js.
+  const firstWithPhoto = (list) => list.filter((p) => p && p.photo).slice(0, 6).map((p) => p.id);
+  for (const s of A.SECTIONS) { const ids = firstWithPhoto(A.productsIn(s.id)); if (ids.length) head.first[s.id] = ids; }
+  head.first.all = head.first[A.SECTIONS[0].id];            // "كل المنتجات" opens on the first section
+  head.first.home = firstWithPhoto(A.FEATURED_IDS.map((id) => A.products.find((p) => p.id === id)));
   const a = A.ANALYTICS;
   const analyticsTag = a.umamiWebsiteId
     ? `<script defer src="${esc(a.scriptSrc)}" data-website-id="${esc(a.umamiWebsiteId)}" data-auto-track="false"` +

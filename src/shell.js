@@ -10,7 +10,7 @@
 //   (The homepage hero comes from <template id="shell-home">; unknown pages get
 //   only the header.)
 (function () {
-  var H = __SHELL_HEAD__; // { hero: {mobile, desktop}, photos: {id: [small, large, smallW, largeW]} }
+  var H = __SHELL_HEAD__; // { hero, photos: {id: [small, large, smallW, largeW]}, cardSizes, first: {section|all|home: [ids]} }
 
   // Shim: the original host (Instinct Files) injected this object; the page-kit
   // runtime in main.js still reads it.
@@ -24,7 +24,22 @@
     document.head.appendChild(l);
   }
 
+  // Card photos, chosen exactly as the cards will (same srcset and sizes), so the
+  // browser reuses the download. Four everywhere, two more on wider screens.
+  function preloadCards(ids, media, priority) {
+    (ids || []).forEach(function (cid, i) {
+      var ph = H.photos[cid];
+      if (!ph) return;
+      var attrs = { href: ph[0], imagesrcset: ph[0] + " " + ph[2] + "w, " + ph[1] + " " + ph[3] + "w", imagesizes: H.cardSizes, type: "image/webp" };
+      var m = media || (i >= 4 ? "(min-width: 768px)" : "");
+      if (m) attrs.media = m;
+      if (priority) attrs.fetchpriority = priority;
+      preload(attrs);
+    });
+  }
+
   var hash = location.hash.replace(/^#/, "");
+  var collection = hash.match(/^\/collection(?:\/([a-z]+))?\/?$/); // a plain list, no search or filter
   var product = hash.match(/^\/p\/([^\/?]+)/);
   var id = product && (function () { try { return decodeURIComponent(product[1]); } catch (e) { return product[1]; } })();
   if (hash === "" || hash === "/" || hash.indexOf("/?") === 0) {
@@ -33,6 +48,9 @@
     window.__kemetHome = true;
     preload({ href: H.hero.mobile, type: "image/webp", media: "(max-width: 719px)", fetchpriority: "high" });
     preload({ href: H.hero.desktop, type: "image/webp", media: "(min-width: 720px)", fetchpriority: "high" });
+    preloadCards(H.first.home, "(min-width: 720px)", "low"); // on phones the picks are far below the fold
+  } else if (collection) {
+    preloadCards(H.first[collection[1] || "all"]);
   } else if (id && H.photos.hasOwnProperty(id)) {
     var ph = H.photos[id];
     preload({ href: ph[1], imagesrcset: ph[0] + " " + ph[2] + "w, " + ph[1] + " " + ph[3] + "w", imagesizes: "(min-width: 900px) 46vw, 100vw", type: "image/webp", fetchpriority: "high" });

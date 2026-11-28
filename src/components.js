@@ -222,16 +222,19 @@ function BasketDrawer(props) {
 }
 
 // Responsive product photo; falls back to the brand drawing if the image fails.
+// Cards fill about 46% of a phone's width. Telling the browser 30vw makes phones
+// (2-3x screens) take the small copy, still sharp at 2x, instead of the large one:
+// a third of the download for every card. The first-paint shell preloads the first
+// cards with this same value, so the browser picks the same file (src/shell.js).
+var CARD_SIZES = "(min-width: 1024px) 22vw, 30vw";
+
 function ProductImage(props) {
   var p = props.product;
   var _s = useState(false), failed = _s[0], setFailed = _s[1];
   if (!p.photo || failed) {
     return h(ProductArt, { product: p, label: props.alt ? props.alt : "", suffix: "-" + (props.size || "card") });
   }
-  // Cards fill about 46% of a phone's width. Telling the browser 30vw makes phones
-  // (2-3x screens) take the small copy, still sharp at 2x, instead of the large one:
-  // a third of the download for every card.
-  var sizes = props.size === "large" ? "(min-width: 900px) 46vw, 100vw" : props.size === "thumb" ? "64px" : "(min-width: 1024px) 22vw, 30vw";
+  var sizes = props.size === "large" ? "(min-width: 900px) 46vw, 100vw" : props.size === "thumb" ? "64px" : CARD_SIZES;
   var ph = p.photo;
   return h("picture", null,
     h("source", { type: "image/webp", srcSet: ph.small + " " + ph.smallW + "w, " + ph.large + " " + ph.largeW + "w", sizes: sizes }),
