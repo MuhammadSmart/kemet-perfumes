@@ -254,26 +254,15 @@ function photoSet(code) {
   };
 }
 
-// Which photo each perfume shows. All ten photos show the same KEMET bottle (every
-// perfume comes in it) with a different Pharaonic piece beside it. Perfumes named
-// after a figure get the piece that fits; the rest take the photos in turn.
-// Temporary until the new shoot (one photo per perfume).
-var PHOTO_CODES = ["AIGQQVZY", "XVYQC4Q3", "IKSPV5TU", "3S6CFY2F", "UPLPPC2X", "6LDHZZDF", "WSJWFZYL", "IGZKQG2K", "P5GJTFHN", "6AIGJKZ2"];
-var PERFUME_PHOTOS = {
-  "amun": "AIGQQVZY",        // winged scarab
-  "cleopatra": "XVYQC4Q3",   // cobra: the uraeus on royal crowns
-  "khufu": "IKSPV5TU",       // pyramids
-  "ein-ra": "3S6CFY2F",      // Eye of Horus
-  "hatshepsut": "UPLPPC2X",  // obelisk: she raised the tallest ones at Karnak
-  "anubis": "6LDHZZDF",      // jackal-headed figure (also the homepage photo)
-  "tutankhamun": "WSJWFZYL", // Tutankhamun's mask
-  "ramses": "IGZKQG2K",      // sphinx
-  "osiris": "P5GJTFHN",      // jackal-headed canopic jar
-  "horus": "6AIGJKZ2"        // Horus as a falcon
-};
-var photoTurn = 0;
+// Each perfume's own photo: its bottle with the ingredients of its scent and its
+// name (3:4). Web copies in assets/perfumes/, made by scripts/perfume_photos.py from
+// the originals in private/photos/عطور كيميت/.
 function perfumePhoto(id) {
-  return photoSet(PERFUME_PHOTOS[id] || PHOTO_CODES[photoTurn++ % PHOTO_CODES.length]);
+  return {
+    w320: "./assets/perfumes/" + id + "-320.webp",
+    w640: "./assets/perfumes/" + id + "-640.webp",
+    jpg: "./assets/perfumes/" + id + ".jpg"
+  };
 }
 
 // Homepage photo: the KEMET bottle on black and gold (private/photos/bottle-gold.jpg).

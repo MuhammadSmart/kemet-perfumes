@@ -84,7 +84,7 @@
     var price = prices[size];
     var media = photo
       ? '<picture><source type="image/webp" srcset="' + esc(photo[0]) + " 320w, " + esc(photo[1]) + ' 640w" sizes="(min-width: 900px) 46vw, 100vw">' +
-        '<img src="' + esc(photo[2]) + '" alt="' + esc(photo[3]) + '" width="640" height="800" loading="eager" decoding="async" fetchpriority="high"></picture>'
+        '<img src="' + esc(photo[2]) + '" alt="' + esc(photo[3]) + '" width="640" height="853" loading="eager" decoding="async" fetchpriority="high"></picture>'
       : "";
     return '<main id="main" class="pdp"><div class="wrap">' +
       crumbs([{ to: "#/", label: "الرئيسية" }, { to: "#/collection/" + p[1], label: section[0] }, { label: name }]) +

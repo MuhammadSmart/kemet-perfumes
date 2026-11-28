@@ -232,7 +232,7 @@ function ProductImage(props) {
   return h("picture", null,
     h("source", { type: "image/webp", srcSet: p.photo.w320 + " 320w, " + p.photo.w640 + " 640w", sizes: sizes }),
     h("img", {
-      src: p.photo.jpg, alt: props.alt || "", width: 640, height: 800,
+      src: p.photo.jpg, alt: props.alt || "", width: 640, height: 853,
       loading: props.priority ? "eager" : "lazy", decoding: "async",
       fetchpriority: props.priority ? "high" : undefined,
       onError: function () { setFailed(true); }
@@ -241,7 +241,7 @@ function ProductImage(props) {
 
 function photoAlt(p) {
   return p.photo
-    ? "زجاجة " + p.name + " من كيميت جنب علبتها السودا بالنقوش الذهبي"
+    ? "زجاجة " + p.name + " من كيميت وحواليها مكوّنات ريحته"
     : "رسم " + p.name + " بشعار كيميت الذهبي";
 }
 

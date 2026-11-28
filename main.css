@@ -392,15 +392,14 @@ main { display: block; padding-bottom: calc(var(--space-7) + var(--bar-h)); }
 .product-grid > li { display: flex; }
 
 .card { position: relative; display: flex; flex-direction: column; width: 100%; }
-/* Product photos are 4:5 with the bottle and its piece between ~27% and ~94% of
-   the height, under empty wood. A 10:9 box anchored near the bottom shows all of
-   the bottle with little empty wood, and fits more products per screen. */
+/* Each perfume photo is 3:4 with the name at the top, the bottle in the middle and
+   the ingredients at the bottom, so the card shows it whole. */
 .card-media {
-  aspect-ratio: 10 / 9; overflow: hidden; border-radius: var(--radius); background: var(--alabaster-2);
+  aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--radius); background: var(--alabaster-2);
   border: 1px solid var(--line);
 }
 .card-media img, .card-media svg { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms ease; }
-.card-media img { object-position: 50% 90%; }
+.card-media img { object-position: 50% 50%; }
 /* <picture> is inline by default and has no height of its own, so the photo inside
    kept its 4:5 shape and the box just cut off its bottom. Filling the box lets
    object-fit/object-position frame the photo as intended. */
@@ -418,7 +417,8 @@ main { display: block; padding-bottom: calc(var(--space-7) + var(--bar-h)); }
   border: 1px solid var(--gold);
 }
 .card-media { position: relative; }
-.tier-badge-media { position: absolute; top: 8px; inset-inline-start: 8px; margin: 0; z-index: 1; }
+/* bottom corner: the photo carries the perfume's name along its top */
+.tier-badge-media { position: absolute; bottom: 8px; inset-inline-start: 8px; margin: 0; z-index: 1; }
 .card-title { font-size: var(--step-1); line-height: 1.35; }
 .card-title a { text-decoration: none; }
 .card-title a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -478,7 +478,7 @@ main { display: block; padding-bottom: calc(var(--space-7) + var(--bar-h)); }
 /* ---- Basket drawer lines ---- */
 .basket-lines { list-style: none; margin: 0; display: grid; gap: var(--space-4); align-content: start; }
 .basket-line { display: grid; grid-template-columns: 64px 1fr auto; gap: var(--space-3); padding-bottom: var(--space-4); border-bottom: 1px solid var(--line); }
-.basket-thumb { width: 64px; aspect-ratio: 4 / 5; border-radius: var(--radius-s); overflow: hidden; background: var(--alabaster-2); }
+.basket-thumb { width: 64px; aspect-ratio: 3 / 4; border-radius: var(--radius-s); overflow: hidden; background: var(--alabaster-2); }
 .basket-thumb img, .basket-thumb svg { width: 100%; height: 100%; object-fit: cover; }
 .basket-line-name { font-weight: 700; text-decoration: none; line-height: 1.35; display: inline-block; }
 .basket-line-name:hover { text-decoration: underline; }
@@ -725,13 +725,13 @@ main { display: block; padding-bottom: calc(var(--space-7) + var(--bar-h)); }
 /* ---- Product page ---- */
 .pdp .breadcrumbs { padding-top: var(--space-2); }
 .pdp-grid { display: grid; gap: var(--space-5); }
-/* Same 10:9 framing as the cards (see .card-media). On phones a centred box,
-   small enough that the price and the three size buttons show on the first screen. */
+/* The whole 3:4 photo, as on the cards. On phones a centred box small enough that
+   the name and price follow close under it. */
 .pdp-frame {
-  aspect-ratio: 10 / 9; overflow: hidden; border-radius: var(--radius-l); background: var(--alabaster-2);
-  border: 1px solid var(--line); width: min(90%, 360px); margin-inline: auto; margin-top: var(--space-2);
+  aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--radius-l); background: var(--alabaster-2);
+  border: 1px solid var(--line); width: min(66%, 290px); margin-inline: auto; margin-top: var(--space-2);
 }
-.pdp-frame img, .pdp-frame svg { width: 100%; height: 100%; object-fit: cover; object-position: 50% 90%; }
+.pdp-frame img, .pdp-frame svg { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 .pdp-frame svg { object-position: 50% 50%; }
 .pdp-info { display: grid; gap: var(--space-2); align-content: start; min-width: 0; }
 .pdp-title { font-size: var(--step-3); line-height: 1.2; }
@@ -800,7 +800,7 @@ main { display: block; padding-bottom: calc(var(--space-7) + var(--bar-h)); }
 @media (min-width: 900px) {
   .pdp-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
   .pdp-media { position: sticky; top: calc(var(--header-h) + var(--space-4)); }
-  .pdp-frame { width: auto; margin: 0; }
+  .pdp-frame { width: auto; max-width: 460px; margin: 0; }
 }
 
 /* ---- Messages ---- */

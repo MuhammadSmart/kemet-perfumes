@@ -221,13 +221,13 @@
 /* ---- Product page ---- */
 .pdp .breadcrumbs { padding-top: var(--space-2); }
 .pdp-grid { display: grid; gap: var(--space-5); }
-/* Same 10:9 framing as the cards (see .card-media). On phones a centred box,
-   small enough that the price and the three size buttons show on the first screen. */
+/* The whole 3:4 photo, as on the cards. On phones a centred box small enough that
+   the name and price follow close under it. */
 .pdp-frame {
-  aspect-ratio: 10 / 9; overflow: hidden; border-radius: var(--radius-l); background: var(--alabaster-2);
-  border: 1px solid var(--line); width: min(90%, 360px); margin-inline: auto; margin-top: var(--space-2);
+  aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--radius-l); background: var(--alabaster-2);
+  border: 1px solid var(--line); width: min(66%, 290px); margin-inline: auto; margin-top: var(--space-2);
 }
-.pdp-frame img, .pdp-frame svg { width: 100%; height: 100%; object-fit: cover; object-position: 50% 90%; }
+.pdp-frame img, .pdp-frame svg { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 .pdp-frame svg { object-position: 50% 50%; }
 .pdp-info { display: grid; gap: var(--space-2); align-content: start; min-width: 0; }
 .pdp-title { font-size: var(--step-3); line-height: 1.2; }
@@ -296,7 +296,7 @@
 @media (min-width: 900px) {
   .pdp-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
   .pdp-media { position: sticky; top: calc(var(--header-h) + var(--space-4)); }
-  .pdp-frame { width: auto; margin: 0; }
+  .pdp-frame { width: auto; max-width: 460px; margin: 0; }
 }
 
 /* ---- Messages ---- */

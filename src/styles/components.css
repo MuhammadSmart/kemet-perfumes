@@ -64,15 +64,14 @@
 .product-grid > li { display: flex; }
 
 .card { position: relative; display: flex; flex-direction: column; width: 100%; }
-/* Product photos are 4:5 with the bottle and its piece between ~27% and ~94% of
-   the height, under empty wood. A 10:9 box anchored near the bottom shows all of
-   the bottle with little empty wood, and fits more products per screen. */
+/* Each perfume photo is 3:4 with the name at the top, the bottle in the middle and
+   the ingredients at the bottom, so the card shows it whole. */
 .card-media {
-  aspect-ratio: 10 / 9; overflow: hidden; border-radius: var(--radius); background: var(--alabaster-2);
+  aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--radius); background: var(--alabaster-2);
   border: 1px solid var(--line);
 }
 .card-media img, .card-media svg { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms ease; }
-.card-media img { object-position: 50% 90%; }
+.card-media img { object-position: 50% 50%; }
 /* <picture> is inline by default and has no height of its own, so the photo inside
    kept its 4:5 shape and the box just cut off its bottom. Filling the box lets
    object-fit/object-position frame the photo as intended. */
@@ -90,7 +89,8 @@
   border: 1px solid var(--gold);
 }
 .card-media { position: relative; }
-.tier-badge-media { position: absolute; top: 8px; inset-inline-start: 8px; margin: 0; z-index: 1; }
+/* bottom corner: the photo carries the perfume's name along its top */
+.tier-badge-media { position: absolute; bottom: 8px; inset-inline-start: 8px; margin: 0; z-index: 1; }
 .card-title { font-size: var(--step-1); line-height: 1.35; }
 .card-title a { text-decoration: none; }
 .card-title a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -150,7 +150,7 @@
 /* ---- Basket drawer lines ---- */
 .basket-lines { list-style: none; margin: 0; display: grid; gap: var(--space-4); align-content: start; }
 .basket-line { display: grid; grid-template-columns: 64px 1fr auto; gap: var(--space-3); padding-bottom: var(--space-4); border-bottom: 1px solid var(--line); }
-.basket-thumb { width: 64px; aspect-ratio: 4 / 5; border-radius: var(--radius-s); overflow: hidden; background: var(--alabaster-2); }
+.basket-thumb { width: 64px; aspect-ratio: 3 / 4; border-radius: var(--radius-s); overflow: hidden; background: var(--alabaster-2); }
 .basket-thumb img, .basket-thumb svg { width: 100%; height: 100%; object-fit: cover; }
 .basket-line-name { font-weight: 700; text-decoration: none; line-height: 1.35; display: inline-block; }
 .basket-line-name:hover { text-decoration: underline; }
