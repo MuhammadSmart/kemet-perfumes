@@ -1,6 +1,7 @@
 # Makes the web copies of each perfume's own photo.
-#   python scripts/perfume_photos.py
-# Source: private/photos/عطور كيميت/<tier folder>/"NN - <Arabic name> - <LATIN>.jpg"
+#   python scripts/perfume_photos.py ["private/photos/<folder>"]
+# Source (default: the realistic shoot):
+#   private/photos/عطور كيميت - تصوير واقعي/<tier folder>/"NN - <Arabic name> - <LATIN>.jpg"
 # (2880x3840 originals, kept out of git). Each file is matched to a perfume by its
 # Arabic name, as written in src/catalog.js, and written to assets/perfumes/:
 #   <id>-360.webp  cards (about 20 KB)
@@ -11,7 +12,7 @@
 import base64, glob, io, json, os, re, subprocess, sys
 from PIL import Image, ImageFilter
 
-SRC = "private/photos/عطور كيميت"
+SRC = sys.argv[1] if len(sys.argv) > 1 else "private/photos/عطور كيميت - تصوير واقعي"
 OUT = "assets/perfumes"
 CATALOG = "src/catalog.js"
 
