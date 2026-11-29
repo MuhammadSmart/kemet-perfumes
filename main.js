@@ -14321,7 +14321,7 @@ Error generating stack: ` + i.message + `
       { id: "men", title: "بيرفيوم رجالي", short: "رجالي" },
       { id: "unisex", title: "بيرفيوم للجنسين", short: "للجنسين" },
       { id: "lotion", title: "لوشن", short: "لوشن", cover: { webp: "./assets/covers/lotions.webp", jpg: "./assets/covers/lotions.jpg" } },
-      { id: "musk", title: "مسك", short: "مسك" },
+      { id: "musk", title: "مسك", short: "مسك", cover: { webp: "./assets/covers/musks.webp", jpg: "./assets/covers/musks.jpg" } },
       { id: "freshener", title: "معطرات", short: "معطرات", cover: { webp: "./assets/covers/sprays.webp", jpg: "./assets/covers/sprays.jpg" } },
       { id: "makhmaria", title: "مخمرية", short: "مخمرية" },
       { id: "splash", title: "بودي سبلاش", short: "سبلاش" },
@@ -14625,6 +14625,11 @@ Error generating stack: ` + i.message + `
       return { id: id, section: "freshener", name: name, desc: GENERIC_DESC, sized: false, art: { kind: "shape", shape: "freshener", accent: "#f2d878" }, price: SPRAY_PRICE, photo: perfumePhoto(id) };
     };
     
+    // Musk oil with its own photo and its own price (MUSK_PRICE).
+    var MUSK_PRICE = 120;
+    var muskItem = function (id, name) {
+      return { id: id, section: "musk", name: name, desc: GENERIC_DESC, sized: false, art: { kind: "shape", shape: "musk", accent: "#f2d878" }, price: MUSK_PRICE, photo: perfumePhoto(id) };
+    };
     // Body lotion (50 ml) with its own photo and its own price (LOTION_PRICE).
     var LOTION_PRICE = 140;
     var bodyLotion = function (id, name) {
@@ -14701,11 +14706,12 @@ Error generating stack: ` + i.message + `
       bodyLotion("lotion-mandarin", "لوشن جسم ماندرين"),
       bodyLotion("lotion-heaven", "لوشن جسم هيفن"),
       // مسك
-      single("ms-white", "musk", "مسك أبيض", { kind: "shape", shape: "musk", accent: "#f2d878" }),
-      single("ms-black", "musk", "مسك أسود", { kind: "shape", shape: "musk", accent: "#a8842e" }),
-      single("ms-gel", "musk", "مسك جل", { kind: "shape", shape: "musk", accent: "#e6c765" }),
-      single("ms-cream", "musk", "مسك كريمي", { kind: "shape", shape: "musk", accent: "#c9a227" }),
-      single("ms-conc", "musk", "مسك مركز", { kind: "shape", shape: "musk", accent: "#8a6a2a" }),
+      muskItem("musk-black", "مسك أسود"),
+      muskItem("musk-pomegranate", "مسك رمان"),
+      muskItem("musk-tahara", "مسك طهارة"),
+      muskItem("musk-vanilla", "مسك فانيلا"),
+      muskItem("musk-blueberry", "مسك توت أزرق"),
+      muskItem("musk-dove", "مسك دوڤ"),
       // معطرات
       sprayRoom("spray-lemon", "معطر جو ليمون"),
       sprayRoom("spray-lavender", "معطر جو لافندر"),
