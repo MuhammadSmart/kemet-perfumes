@@ -14324,7 +14324,7 @@ Error generating stack: ` + i.message + `
       { id: "musk", title: "مسك", short: "مسك", cover: { webp: "./assets/covers/musks.webp", jpg: "./assets/covers/musks.jpg" } },
       { id: "freshener", title: "معطرات", short: "معطرات", cover: { webp: "./assets/covers/sprays.webp", jpg: "./assets/covers/sprays.jpg" } },
       { id: "makhmaria", title: "مخمرية", short: "مخمرية" },
-      { id: "splash", title: "بودي سبلاش", short: "سبلاش" },
+      { id: "splash", title: "بودي سبلاش", short: "سبلاش", cover: { webp: "./assets/covers/splash.webp", jpg: "./assets/covers/splash.jpg" } },
       { id: "sets", title: "الأطقم", short: "أطقم" }
     ];
     
@@ -14625,6 +14625,11 @@ Error generating stack: ` + i.message + `
       return { id: id, section: "freshener", name: name, desc: GENERIC_DESC, sized: false, art: { kind: "shape", shape: "freshener", accent: "#f2d878" }, price: SPRAY_PRICE, photo: perfumePhoto(id) };
     };
     
+    // Body splash (125 ml) with its own photo and its own price (SPLASH_PRICE).
+    var SPLASH_PRICE = 190;
+    var splashItem = function (id, name) {
+      return { id: id, section: "splash", name: name, desc: GENERIC_DESC, sized: false, art: { kind: "shape", shape: "splash", accent: "#f2d878" }, price: SPLASH_PRICE, photo: perfumePhoto(id) };
+    };
     // Musk oil with its own photo and its own price (MUSK_PRICE).
     var MUSK_PRICE = 120;
     var muskItem = function (id, name) {
@@ -14726,11 +14731,13 @@ Error generating stack: ` + i.message + `
       single("mk-bakhoor", "makhmaria", "بخور معطر", { kind: "shape", shape: "makhmaria", accent: "#c9a227" }),
       single("mk-roll", "makhmaria", "مخمرية رول", { kind: "shape", shape: "makhmaria", accent: "#8a6a2a" }),
       // بودي سبلاش
-      single("sp-fresh", "splash", "سبلاش فريش", { kind: "shape", shape: "splash", accent: "#f2d878" }),
-      single("sp-sweet", "splash", "سبلاش سويت", { kind: "shape", shape: "splash", accent: "#a8842e" }),
-      single("sp-morning", "splash", "سبلاش صباحي", { kind: "shape", shape: "splash", accent: "#e6c765" }),
-      single("sp-evening", "splash", "سبلاش مسائي", { kind: "shape", shape: "splash", accent: "#c9a227" }),
-      single("sp-cool", "splash", "سبلاش كول", { kind: "shape", shape: "splash", accent: "#8a6a2a" })
+      splashItem("splash-cheesecake", "بودي سبلاش تشيزكيك"),
+      splashItem("splash-applepie", "بودي سبلاش آبل باي"),
+      splashItem("splash-wildstrawberry", "بودي سبلاش وايلد ستروبيري"),
+      splashItem("splash-intothenight", "بودي سبلاش إنتو ذا نايت"),
+      splashItem("splash-darkkiss", "بودي سبلاش دارك كيس"),
+      splashItem("splash-biancolatte", "بودي سبلاش بيانكو لاتيه"),
+      splashItem("splash-dove", "بودي سبلاش دوڤ"),
     ];
     
     // Products shown on the homepage, in order.
