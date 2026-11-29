@@ -36,7 +36,7 @@ var OFFER = { label: "عرض الافتتاح", percent: 20, endsOn: null };
 
 // Every perfume is in one of two price tiers (its `tier` field).
 var PRICE_TIERS = {
-  basic: { title: "أساسي", s30: 250, s50: 350, s100: 650 },
+  basic: { title: "أساسي", s30: 250, s50: 400, s100: 650 },
   legend: { title: "أسطوري", s30: 350, s50: 500, s100: 800 }
 };
 // Price of each product without sizes (lotion, musk, freshener...).
