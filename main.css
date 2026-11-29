@@ -628,6 +628,9 @@ main { display: block; padding-bottom: calc(var(--space-7) + var(--bar-h)); }
 @media (min-width: 720px) { .cat-tiles { gap: var(--space-4) var(--space-3); } .cat-name { font-size: var(--step-1); } }
 .cat-sub { font-size: var(--step--1); color: var(--ink-2); }
 .cat-tile:hover .cat-name { color: var(--cobalt); text-decoration: underline; text-underline-offset: 4px; }
+.cat-media picture { display: block; width: 100%; height: 100%; }
+.cat-cover { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transition: transform 400ms ease; }
+.cat-tile:hover .cat-cover { transform: scale(1.04); }
 .cat-tile:hover .product-art { transform: scale(1.04); }
 
 /* ---- Story (cobalt focal band) ---- */
