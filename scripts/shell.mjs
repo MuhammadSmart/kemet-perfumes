@@ -168,7 +168,7 @@ export async function buildShell(root) {
     name: "عطور كيميت",
     alternateName: "KEMET",
     url: A.SITE_URL,
-    image: A.SITE_URL + "assets/6LDHZZDF.jpg",
+    image: A.SITE_URL + "assets/share.jpg",
     logo: A.SITE_URL + "assets/icons/icon-512.png",
     telephone: "+" + A.WA_NUMBER,
     priceRange: `${Math.min(...prices)}–${Math.max(...prices)} EGP`,
