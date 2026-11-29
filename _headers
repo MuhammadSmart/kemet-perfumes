@@ -1,0 +1,22 @@
+# Cloudflare Pages response headers (ignored by GitHub Pages).
+# index.html always links main.js and main.css with ?v=<hash>, so those can be
+# kept for a year. Photos and fonts keep their names when they change, so they
+# are kept a week and quietly refreshed in the background after a day.
+
+/
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+
+/main.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/main.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/fonts/*
+  Cache-Control: public, max-age=2592000

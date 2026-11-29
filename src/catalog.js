@@ -17,7 +17,7 @@ var WA_NUMBER = "201154615084";
 
 // The published site's address. Used in the shop details for search engines;
 // if it changes (own domain), also update og:url and og:image in index.html.
-var SITE_URL = "https://muhammadsmart.github.io/kemet-perfumes/";
+var SITE_URL = "https://kemet-perfumes.pages.dev/";
 
 // The shop's address (footer and the homepage contact card).
 var SHOP_ADDRESS = "٢٧٩د حدائق الأهرام، البوابة الثانية الجديدة";

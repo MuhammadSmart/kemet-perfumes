@@ -6,7 +6,14 @@ to the shop (`wa.me/201154615084`). The site takes no payment.
 
 ## Deploy
 
-The site is published with **GitHub Pages** from the `main` branch:
+The site is published with **Cloudflare Pages** from the `main` branch:
+https://kemet-perfumes.pages.dev/
+
+Cloudflare Pages project settings: production branch `main`, framework preset
+None, no build command, output directory `/`. Every push to `main` republishes
+the site. `_headers` tells Cloudflare how long visitors' browsers keep each file.
+
+The same branch is also published with **GitHub Pages**:
 https://muhammadsmart.github.io/kemet-perfumes/
 
 1. On GitHub: **Settings → Pages → Build and deployment → Deploy from a branch**,
@@ -20,7 +27,8 @@ Any other static host works too: upload `index.html`, `main.js`, `main.css`,
 from disk also works, because the site uses `#/` URLs.
 
 If the address changes (another host or your own domain), update `og:url` and
-`og:image` in `index.html`. WhatsApp and Facebook need that full address to show
+`og:image` in `index.html`, `SITE_URL` in `src/catalog.js` and `domains` in
+`src/analytics.js`. WhatsApp and Facebook need that full address to show
 the preview picture when someone shares the link.
 
 ## Visitor statistics

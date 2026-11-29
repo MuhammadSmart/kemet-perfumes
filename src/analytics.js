@@ -7,7 +7,7 @@ var ANALYTICS = {
   umamiWebsiteId: "4c20f53f-8f9d-4c04-9d7e-155e7615d18c",
   scriptSrc: "https://cloud.umami.is/script.js",
   // Only the published site is counted, not local previews.
-  domains: "muhammadsmart.github.io"
+  domains: "kemet-perfumes.pages.dev,muhammadsmart.github.io"
 };
 
 // What gets recorded (see README "Visitor statistics"):
