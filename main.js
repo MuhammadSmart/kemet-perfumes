@@ -14619,6 +14619,12 @@ Error generating stack: ` + i.message + `
       return { id: id, section: section, name: name, desc: desc || GENERIC_DESC, sized: false, art: art };
     };
     
+    // Room spray (250 ml) with its own photo and its own price (SPRAY_PRICE).
+    var SPRAY_PRICE = 85;
+    var sprayRoom = function (id, name) {
+      return { id: id, section: "freshener", name: name, desc: GENERIC_DESC, sized: false, art: { kind: "shape", shape: "freshener", accent: "#f2d878" }, price: SPRAY_PRICE, photo: perfumePhoto(id) };
+    };
+    
     var products = [
       // بيرفيوم حريمي
       perfume("bastet", "women", "باستيت", "legend"),
@@ -14696,11 +14702,12 @@ Error generating stack: ` + i.message + `
       single("ms-cream", "musk", "مسك كريمي", { kind: "shape", shape: "musk", accent: "#c9a227" }),
       single("ms-conc", "musk", "مسك مركز", { kind: "shape", shape: "musk", accent: "#8a6a2a" }),
       // معطرات
-      single("f-room", "freshener", "معطر جو", { kind: "shape", shape: "freshener", accent: "#f2d878" }),
-      single("f-car", "freshener", "معطر سيارة", { kind: "shape", shape: "freshener", accent: "#a8842e" }),
-      single("f-linen", "freshener", "معطر مفارش", { kind: "shape", shape: "freshener", accent: "#e6c765" }),
-      single("f-fawaha", "freshener", "فواحة", { kind: "shape", shape: "freshener", accent: "#c9a227" }),
-      single("f-spray", "freshener", "رش معطر", { kind: "shape", shape: "freshener", accent: "#8a6a2a" }),
+      sprayRoom("spray-lemon", "معطر جو ليمون"),
+      sprayRoom("spray-lavender", "معطر جو لافندر"),
+      sprayRoom("spray-coconut", "معطر جو جوز هند"),
+      sprayRoom("spray-strawberry", "معطر جو فراولة"),
+      sprayRoom("spray-jasmine", "معطر جو ياسمين"),
+      sprayRoom("spray-wildberry", "معطر جو التوت البري"),
       // مخمرية
       single("mk-small", "makhmaria", "مخمرية صغيرة", { kind: "shape", shape: "makhmaria", accent: "#f2d878" }),
       single("mk-big", "makhmaria", "مخمرية كبيرة", { kind: "shape", shape: "makhmaria", accent: "#a8842e" }),
@@ -15434,7 +15441,7 @@ Error generating stack: ` + i.message + `
     }
     // Price of one piece: perfumes by their tier and size (PRICE_TIERS), the rest STD_PRICE.
     function unitPrice(p, key) {
-      return p.sized ? PRICE_TIERS[p.tier][key] : STD_PRICE;
+      return p.sized ? PRICE_TIERS[p.tier][key] : (p.price != null ? p.price : STD_PRICE);
     }
     // { lo, hi } so basket totals can still carry a range; every price is exact today.
     function priceRange(p, key, qty) {
@@ -16358,7 +16365,11 @@ Error generating stack: ` + i.message + `
         if (!buyable.every(function (p) { return fromPrice(p) === lo; })) return null;
         return "الأسعار من " + money(lo, lo);
       }
-      if (buyable.every(function (p) { return !p.sized; })) return money(STD_PRICE, STD_PRICE) + " للقطعة";
+      if (buyable.every(function (p) { return !p.sized; })) {
+        var one = unitPrice(buyable[0]);
+        if (!buyable.every(function (p) { return unitPrice(p) === one; })) return null;
+        return money(one, one) + " للقطعة";
+      }
       return null;
     }
     // The three sizes side by side, each bottle shown at its real relative size
