@@ -358,6 +358,12 @@ var sprayRoom = function (id, name) {
   return { id: id, section: "freshener", name: name, desc: GENERIC_DESC, sized: false, art: { kind: "shape", shape: "freshener", accent: "#f2d878" }, price: SPRAY_PRICE, photo: perfumePhoto(id) };
 };
 
+// Body lotion (50 ml) with its own photo and its own price (LOTION_PRICE).
+var LOTION_PRICE = 140;
+var bodyLotion = function (id, name) {
+  return { id: id, section: "lotion", name: name, desc: GENERIC_DESC, sized: false, art: { kind: "lotion", accent: "#f2d878" }, price: LOTION_PRICE, photo: perfumePhoto(id) };
+};
+
 var products = [
   // بيرفيوم حريمي
   perfume("bastet", "women", "باستيت", "legend"),
@@ -423,11 +429,10 @@ var products = [
   perfume("hekaya", "unisex", "حكاية", "basic"),
   perfume("malika", "unisex", "ملكة", "basic"),
   // لوشن
-  single("l-sunsilk", "lotion", "بودي لوشن صن سيلك", { kind: "lotion", accent: "#f2d878" }),
-  single("l-vanilla", "lotion", "بودي لوشن دارك فانيليا", { kind: "lotion", accent: "#a8842e" }),
-  single("l-rose", "lotion", "بودي لوشن روز", { kind: "lotion", accent: "#e6c765" }),
-  single("l-luna", "lotion", "بودي لوشن لونا", { kind: "lotion", accent: "#c9a227" }),
-  single("l-coco", "lotion", "بودي لوشن كوكو", { kind: "lotion", accent: "#8a6a2a" }),
+  bodyLotion("lotion-darkvanilla", "لوشن جسم دارك فانيليا"),
+  bodyLotion("lotion-sunsilk", "لوشن جسم صن سيلك"),
+  bodyLotion("lotion-mandarin", "لوشن جسم ماندرين"),
+  bodyLotion("lotion-heaven", "لوشن جسم هيفن"),
   // مسك
   single("ms-white", "musk", "مسك أبيض", { kind: "shape", shape: "musk", accent: "#f2d878" }),
   single("ms-black", "musk", "مسك أسود", { kind: "shape", shape: "musk", accent: "#a8842e" }),
