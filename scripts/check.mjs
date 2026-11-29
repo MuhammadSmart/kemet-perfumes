@@ -114,7 +114,7 @@ await test("non-perfume products, sizes and sections match the original site (pe
   vm.runInContext(stubs + legacy.slice(start, end) + "\n;globalThis.__l = { products, SIZE_PRICES, PERFUME_SIZES, SECTIONS, WA_NUMBER };", box);
   const L = box.__l;
   // Descriptions are shop copy the owner rewrites (e.g. "من المحل" dropped), so they aren't compared.
-  const strip = (arr) => arr.filter((p) => !p.sized && p.price == null && p.section !== "freshener" && p.section !== "lotion").map((p) => ({ id: p.id, section: p.section, name: p.name }));
+  const strip = (arr) => arr.filter((p) => !p.sized && p.price == null && p.section !== "freshener" && p.section !== "lotion" && p.section !== "musk").map((p) => ({ id: p.id, section: p.section, name: p.name }));
   assert.deepEqual(JSON.parse(JSON.stringify(strip(K.products))), JSON.parse(JSON.stringify(strip(L.products))));
   assert.equal(K.STD_PRICE, L.SIZE_PRICES.std.value);
   assert.deepEqual(JSON.parse(JSON.stringify(K.PERFUME_SIZES)), JSON.parse(JSON.stringify(L.PERFUME_SIZES)));
@@ -125,19 +125,19 @@ await test("non-perfume products, sizes and sections match the original site (pe
 });
 
 await test("WhatsApp order message keeps the original format", () => {
-  const msg = K.orderMessage(K.basketEntries({ "horus:s50": 2, "rotab:s30": 1, "ms-white:std": 1 }));
+  const msg = K.orderMessage(K.basketEntries({ "horus:s50": 2, "rotab:s30": 1, "musk-vanilla:std": 1 }));
   assert.equal(msg, [
     "أهلاً، عايز أطلب من كيميت:",
     "• حورس ٥٠ مل × ٢ = ١٠٠٠ جنيه",
     "• رطب ٣٠ مل × ١ = ٢٥٠ جنيه",
-    "• مسك أبيض × ١ = ١٠٠ جنيه",
-    "الإجمالي: ١٣٥٠ جنيه",
+    "• مسك فانيلا × ١ = ١٢٠ جنيه",
+    "الإجمالي: ١٣٧٠ جنيه",
   ].join("\n"));
 });
 
 await test("basket sanitizer drops unknown products/sizes and clamps quantities", () => {
-  const b = K.sanitizeBasket({ "horus:s30": 3, "nope:s30": 1, "w-hams:s50": 1, "horus:s75": 1, "ms-white:s50": 1, "ms-black:std": 250, "f-car:std": -2 });
-  assert.deepEqual(JSON.parse(JSON.stringify(b)), { "horus:s30": 3, "ms-black:std": 99 });
+  const b = K.sanitizeBasket({ "horus:s30": 3, "nope:s30": 1, "w-hams:s50": 1, "horus:s75": 1, "musk-vanilla:s50": 1, "musk-black:std": 250, "f-car:std": -2 });
+  assert.deepEqual(JSON.parse(JSON.stringify(b)), { "horus:s30": 3, "musk-black:std": 99 });
 });
 
 await test("router handles home, collection, product, legacy anchors and unknown paths", () => {
@@ -228,7 +228,7 @@ await test("prices: two tiers, every perfume in one, default size", () => {
   assert.equal(K.priceLabel(byId("rotab"), "s100"), "٦٥٠ جنيه");
   assert.equal(K.priceLabel(byId("horus"), "s30"), "٣٥٠ جنيه");
   assert.equal(K.fromPrice(byId("horus")), 350);
-  assert.equal(K.priceLabel(byId("ms-white"), "std"), "١٠٠ جنيه");
+  assert.equal(K.priceLabel(byId("musk-vanilla"), "std"), "١٢٠ جنيه");
   assert.equal(K.defaultSize(K.products[0]), "s50");
   assert.equal(K.money(350, 400), "٣٥٠ - ٤٠٠ جنيه");
 });
