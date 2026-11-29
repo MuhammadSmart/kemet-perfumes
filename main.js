@@ -14320,9 +14320,9 @@ Error generating stack: ` + i.message + `
       { id: "women", title: "بيرفيوم حريمي", short: "حريمي" },
       { id: "men", title: "بيرفيوم رجالي", short: "رجالي" },
       { id: "unisex", title: "بيرفيوم للجنسين", short: "للجنسين" },
-      { id: "lotion", title: "لوشن", short: "لوشن" },
+      { id: "lotion", title: "لوشن", short: "لوشن", cover: { webp: "./assets/covers/lotions.webp", jpg: "./assets/covers/lotions.jpg" } },
       { id: "musk", title: "مسك", short: "مسك" },
-      { id: "freshener", title: "معطرات", short: "معطرات" },
+      { id: "freshener", title: "معطرات", short: "معطرات", cover: { webp: "./assets/covers/sprays.webp", jpg: "./assets/covers/sprays.jpg" } },
       { id: "makhmaria", title: "مخمرية", short: "مخمرية" },
       { id: "splash", title: "بودي سبلاش", short: "سبلاش" },
       { id: "sets", title: "الأطقم", short: "أطقم" }
@@ -16396,7 +16396,7 @@ Error generating stack: ` + i.message + `
     }
     function HomePage() {
       var featured = FEATURED_IDS.map(productById).filter(Boolean);
-      var others = SECTIONS.filter(function (s) { return s.id !== "women" && s.id !== "men"; });
+      var others = SECTIONS.filter(function (s) { return s.id !== "women" && s.id !== "men" && s.id !== "unisex"; });
       return h("main", { id: "main", className: "home" },
         h("section", { className: "hero", "aria-labelledby": "hero-title" },
           // Opening offer (OFFER in src/catalog.js); hides itself after its end date.
@@ -16453,7 +16453,9 @@ Error generating stack: ` + i.message + `
             var items = productsIn(s.id);
             var first = items[0];
             return h("li", { key: s.id }, h(Link, { to: collectionHash(s.id), className: "cat-tile" },
-              h("span", { className: "cat-media", "aria-hidden": "true" }, first
+              h("span", { className: "cat-media", "aria-hidden": "true" }, s.cover
+                ? h("picture", null, h("source", { type: "image/webp", srcSet: s.cover.webp }), h("img", { src: s.cover.jpg, alt: "", width: 720, height: 480, loading: "lazy", decoding: "async", className: "cat-cover" }))
+                : first
                 ? h(ProductArt, { product: { id: "cat-" + s.id, name: s.title, art: first.art }, label: "", suffix: "" })
                 : h(Lotus, { size: 64 })),
               h("span", { className: "cat-name" }, s.title),
