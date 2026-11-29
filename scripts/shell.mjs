@@ -161,7 +161,7 @@ export async function buildShell(root) {
     : "";
   // Shop details for search engines (schema.org Store), from the catalog values.
   const latin = (s) => s.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
-  const prices = [A.STD_PRICE].concat(...Object.values(A.PRICE_TIERS).map((t) => A.PERFUME_SIZES.map((s) => t[s.key])));
+  const prices = [A.STD_PRICE].concat(A.products.filter((p) => p.price != null).map((p) => p.price)).concat(...Object.values(A.PRICE_TIERS).map((t) => A.PERFUME_SIZES.map((s) => t[s.key])));
   const store = {
     "@context": "https://schema.org",
     "@type": "Store",
