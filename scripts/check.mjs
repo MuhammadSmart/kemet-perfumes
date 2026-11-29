@@ -220,7 +220,7 @@ await test("opening offer: shows until its end date and adds a line to orders", 
 
 await test("prices: two tiers, every perfume in one, default size", () => {
   assert.deepEqual(JSON.parse(JSON.stringify(K.PRICE_TIERS)), {
-    basic: { title: "أساسي", s30: 250, s50: 350, s100: 650 },
+    basic: { title: "أساسي", s30: 250, s50: 400, s100: 650 },
     legend: { title: "أسطوري", s30: 350, s50: 500, s100: 800 },
   });
   for (const p of K.products.filter((x) => x.sized)) assert.ok(K.PRICE_TIERS[p.tier], `${p.id}: no price tier`);
