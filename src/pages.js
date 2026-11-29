@@ -19,7 +19,11 @@ function groupPriceLine(items) {
     if (!buyable.every(function (p) { return fromPrice(p) === lo; })) return null;
     return "الأسعار من " + money(lo, lo);
   }
-  if (buyable.every(function (p) { return !p.sized; })) return money(STD_PRICE, STD_PRICE) + " للقطعة";
+  if (buyable.every(function (p) { return !p.sized; })) {
+    var one = unitPrice(buyable[0]);
+    if (!buyable.every(function (p) { return unitPrice(p) === one; })) return null;
+    return money(one, one) + " للقطعة";
+  }
   return null;
 }
 // The three sizes side by side, each bottle shown at its real relative size

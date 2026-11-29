@@ -153,7 +153,7 @@ function defaultSize(p) {
 }
 // Price of one piece: perfumes by their tier and size (PRICE_TIERS), the rest STD_PRICE.
 function unitPrice(p, key) {
-  return p.sized ? PRICE_TIERS[p.tier][key] : STD_PRICE;
+  return p.sized ? PRICE_TIERS[p.tier][key] : (p.price != null ? p.price : STD_PRICE);
 }
 // { lo, hi } so basket totals can still carry a range; every price is exact today.
 function priceRange(p, key, qty) {
