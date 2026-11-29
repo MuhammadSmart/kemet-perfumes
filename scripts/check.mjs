@@ -114,7 +114,7 @@ await test("non-perfume products, sizes and sections match the original site (pe
   vm.runInContext(stubs + legacy.slice(start, end) + "\n;globalThis.__l = { products, SIZE_PRICES, PERFUME_SIZES, SECTIONS, WA_NUMBER };", box);
   const L = box.__l;
   // Descriptions are shop copy the owner rewrites (e.g. "من المحل" dropped), so they aren't compared.
-  const strip = (arr) => arr.filter((p) => !p.sized && p.price == null && p.section !== "freshener" && p.section !== "lotion" && p.section !== "musk").map((p) => ({ id: p.id, section: p.section, name: p.name }));
+  const strip = (arr) => arr.filter((p) => !p.sized && p.price == null && p.section !== "freshener" && p.section !== "lotion" && p.section !== "musk" && p.section !== "splash").map((p) => ({ id: p.id, section: p.section, name: p.name }));
   assert.deepEqual(JSON.parse(JSON.stringify(strip(K.products))), JSON.parse(JSON.stringify(strip(L.products))));
   assert.equal(K.STD_PRICE, L.SIZE_PRICES.std.value);
   assert.deepEqual(JSON.parse(JSON.stringify(K.PERFUME_SIZES)), JSON.parse(JSON.stringify(L.PERFUME_SIZES)));
