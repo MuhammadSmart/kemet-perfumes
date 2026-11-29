@@ -45,7 +45,7 @@ function SizeShelf() {
 }
 function HomePage() {
   var featured = FEATURED_IDS.map(productById).filter(Boolean);
-  var others = SECTIONS.filter(function (s) { return s.id !== "women" && s.id !== "men"; });
+  var others = SECTIONS.filter(function (s) { return s.id !== "women" && s.id !== "men" && s.id !== "unisex"; });
   return h("main", { id: "main", className: "home" },
     h("section", { className: "hero", "aria-labelledby": "hero-title" },
       // Opening offer (OFFER in src/catalog.js); hides itself after its end date.
@@ -102,7 +102,9 @@ function HomePage() {
         var items = productsIn(s.id);
         var first = items[0];
         return h("li", { key: s.id }, h(Link, { to: collectionHash(s.id), className: "cat-tile" },
-          h("span", { className: "cat-media", "aria-hidden": "true" }, first
+          h("span", { className: "cat-media", "aria-hidden": "true" }, s.cover
+            ? h("picture", null, h("source", { type: "image/webp", srcSet: s.cover.webp }), h("img", { src: s.cover.jpg, alt: "", width: 720, height: 480, loading: "lazy", decoding: "async", className: "cat-cover" }))
+            : first
             ? h(ProductArt, { product: { id: "cat-" + s.id, name: s.title, art: first.art }, label: "", suffix: "" })
             : h(Lotus, { size: 64 })),
           h("span", { className: "cat-name" }, s.title),

@@ -53,9 +53,9 @@ var SECTIONS = [
   { id: "women", title: "بيرفيوم حريمي", short: "حريمي" },
   { id: "men", title: "بيرفيوم رجالي", short: "رجالي" },
   { id: "unisex", title: "بيرفيوم للجنسين", short: "للجنسين" },
-  { id: "lotion", title: "لوشن", short: "لوشن" },
+  { id: "lotion", title: "لوشن", short: "لوشن", cover: { webp: "./assets/covers/lotions.webp", jpg: "./assets/covers/lotions.jpg" } },
   { id: "musk", title: "مسك", short: "مسك" },
-  { id: "freshener", title: "معطرات", short: "معطرات" },
+  { id: "freshener", title: "معطرات", short: "معطرات", cover: { webp: "./assets/covers/sprays.webp", jpg: "./assets/covers/sprays.jpg" } },
   { id: "makhmaria", title: "مخمرية", short: "مخمرية" },
   { id: "splash", title: "بودي سبلاش", short: "سبلاش" },
   { id: "sets", title: "الأطقم", short: "أطقم" }
