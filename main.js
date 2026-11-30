@@ -14280,7 +14280,7 @@ Error generating stack: ` + i.message + `
     //   available:   false     -> whole product can't be added to the basket
     // Only add these from the real product sheet - the site never guesses them.
     
-    var WA_NUMBER = "201154615084";
+    var WA_NUMBER = "201036870525";
     
     // The published site's address. Used in the shop details for search engines;
     // if it changes (own domain), also update og:url and og:image in index.html.
@@ -15343,7 +15343,7 @@ Error generating stack: ` + i.message + `
       return offerActive() ? "\n" + offerTitle() : "";
     }
     
-    // The shop's number for display ("+20 115 461 5084") and for tap-to-call.
+    // The shop's number for display ("+20 103 687 0525") and for tap-to-call.
     function phoneDisplay() {
       return "+" + WA_NUMBER.slice(0, 2) + " " + WA_NUMBER.slice(2, 5) + " " + WA_NUMBER.slice(5, 8) + " " + WA_NUMBER.slice(8);
     }

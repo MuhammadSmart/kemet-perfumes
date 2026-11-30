@@ -2,7 +2,7 @@
 
 A static Arabic (RTL) storefront for KEMET perfumes. Customers browse, pick a
 size, build a basket, and send the order as a ready-made **WhatsApp message**
-to the shop (`wa.me/201154615084`). The site takes no payment.
+to the shop (`wa.me/201036870525`). The site takes no payment.
 
 ## Deploy
 
