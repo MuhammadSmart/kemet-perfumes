@@ -121,7 +121,7 @@ await test("non-perfume products, sizes and sections match the original site (pe
   // The original sections, in order; "للجنسين" was added for the new stock.
   const added = ["unisex"];
   assert.equal(JSON.stringify(K.SECTIONS.filter((s) => !added.includes(s.id)).map((s) => [s.id, s.title])), JSON.stringify(L.SECTIONS.map((s) => [s.id, s.title])));
-  assert.equal(K.WA_NUMBER, L.WA_NUMBER);
+  assert.equal(K.WA_NUMBER, "201036870525"); // shop number changed on purpose (differs from the original site)
 });
 
 await test("WhatsApp order message keeps the original format", () => {
