@@ -13,7 +13,7 @@
 //   available:   false     -> whole product can't be added to the basket
 // Only add these from the real product sheet - the site never guesses them.
 
-var WA_NUMBER = "201154615084";
+var WA_NUMBER = "201036870525";
 
 // The published site's address. Used in the shop details for search engines;
 // if it changes (own domain), also update og:url and og:image in index.html.
