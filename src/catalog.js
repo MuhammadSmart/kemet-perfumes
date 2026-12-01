@@ -384,7 +384,7 @@ var products = [
   perfume("nefertiti", "women", "نفرتيتي", "legend"),
   perfume("sehr", "women", "سحر", "basic"),
   perfume("arousa", "women", "عروسة", "basic"),
-  perfume("shahd", "women", "شهد", "basic"),
+  perfume("shahd", "women", "كهرمان", "basic"),
   perfume("warda", "women", "وردة", "basic"),
   perfume("sahrana", "women", "سهرانة", "basic"),
   perfume("gamila", "women", "جميلة", "basic"),
