@@ -430,7 +430,7 @@ var products = [
   perfume("osiris", "unisex", "أوزوريس", "legend"),
   perfume("cleopatra", "unisex", "كليوباترا", "legend"),
   perfume("tutankhamun", "unisex", "توت عنخ آمون", "legend"),
-  perfume("karkade", "unisex", "كركديه أسوان", "legend"),
+  perfume("karkade", "unisex", "مهجة", "legend"),
   perfume("adham", "unisex", "أدهم", "basic"),
   perfume("harir", "unisex", "حرير", "basic"),
   perfume("fengan", "unisex", "فنجان", "basic"),
