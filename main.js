@@ -14446,6 +14446,9 @@ Error generating stack: ` + i.message + `
       "خشب الكشمير": "خشب دافي ناعم مسكي",
       "طحلب البلوط": "أخضر ترابي زي الغابة",
       "جلد": "ريحة جلد الشنط والجزم الجديدة",
+      "ورد دمشقي": "ريحة ورد غنية وحلوة فيها لمسة فاكهة",
+      "كركديه": "حامض وفاكهي زي كوباية الكركديه",
+      "أمبريت": "مسك ناعم ودافي فيه حلاوة خفيفة",
       "بتولا": "خشب مدخّن جلدي",
       "عود": "خشب شرقي تقيل ودخاني",
       "هيل": "بهار منعش دافي زي القهوة بالحبهان",
@@ -14805,7 +14808,8 @@ Error generating stack: ` + i.message + `
       "nasr": {"family":"amber","character":"لافندر وفلفل على بخور وفانيليا، دافي وقوي","notes":{"top":["لافندر","هيل","فلفل أسود"],"heart":["بخور","باتشولي"],"base":["فانيليا","تونكا"]},"accords":[["warm_spicy",100],["amber",82],["woody",68],["sweet",56],["aromatic",46],["smoky",38]]},
       "hekaya": {"family":"amber","character":"توت ويانسون على عنبر وعسل، حلو وشرقي","notes":{"top":["توت","يانسون"],"heart":["خشب الكشمير","روزماري"],"base":["عنبر","عسل","مسك"]},"accords":[["amber",100],["sweet",82],["fruity",68],["aromatic",56],["woody",46],["musky",38]]},
       "hanem": {"family":"floral","character":"ورد وسوسن على جلد وفانيليا، شيك وراقي","notes":{"top":["برغموت"],"heart":["ورد","سوسن"],"base":["جلد","فانيليا","باتشولي"]},"accords":[["powdery",100],["iris",82],["leather",68],["vanilla",56],["rose",46],["patchouli",38]]},
-      "malika": {"family":"woody","character":"عود وورد ببرالين على فانيليا، شرقي وفخم","notes":{"top":["خشب الجواياك"],"heart":["عود","ورد","برالين"],"base":["فانيليا","بلسم"]},"accords":[["oud",100],["rose",82],["sweet",68],["woody",56],["vanilla",46],["balsamic",38]]}
+      "malika": {"family":"woody","character":"عود وورد ببرالين على فانيليا، شرقي وفخم","notes":{"top":["خشب الجواياك"],"heart":["عود","ورد","برالين"],"base":["فانيليا","بلسم"]},"accords":[["oud",100],["rose",82],["sweet",68],["woody",56],["vanilla",46],["balsamic",38]]},
+      "karkade": {"family":"floral","character":"كركديه وورد دمشقي على فانيليا وجلد، فاكهي وحلو","notes":{"top":["نعناع","قرفة","كشمش أسود"],"heart":["ورد دمشقي","كركديه","جلد"],"base":["فانيليا","أمبريت"]},"accords":[["rose",100],["fruity",82],["sweet",66],["vanilla",56],["leather",44],["warm_spicy",36]]}
     };
     products.forEach(function (p) {
       if (SCENT_PROFILES[p.id]) Object.assign(p, SCENT_PROFILES[p.id]);
