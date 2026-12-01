@@ -128,10 +128,10 @@ await test("WhatsApp order message keeps the original format", () => {
   const msg = K.orderMessage(K.basketEntries({ "horus:s50": 2, "rotab:s30": 1, "musk-vanilla:std": 1 }));
   assert.equal(msg, [
     "أهلاً، عايز أطلب من كيميت:",
-    "• حورس ٥٠ مل × ٢ = ١٠٠٠ جنيه",
+    "• حورس ٥٠ مل × ٢ = ١١٠٠ جنيه",
     "• رطب ٣٠ مل × ١ = ٢٥٠ جنيه",
     "• مسك فانيلا × ١ = ١٢٠ جنيه",
-    "الإجمالي: ١٣٧٠ جنيه",
+    "الإجمالي: ١٤٧٠ جنيه",
   ].join("\n"));
 });
 
@@ -221,7 +221,7 @@ await test("opening offer: shows until its end date and adds a line to orders", 
 await test("prices: two tiers, every perfume in one, default size", () => {
   assert.deepEqual(JSON.parse(JSON.stringify(K.PRICE_TIERS)), {
     basic: { title: "أساسي", s30: 250, s50: 400, s100: 650 },
-    legend: { title: "أسطوري", s30: 350, s50: 500, s100: 800 },
+    legend: { title: "أسطوري", s30: 350, s50: 550, s100: 850 },
   });
   for (const p of K.products.filter((x) => x.sized)) assert.ok(K.PRICE_TIERS[p.tier], `${p.id}: no price tier`);
   const byId = (id) => K.products.find((p) => p.id === id);
