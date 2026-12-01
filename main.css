@@ -738,6 +738,7 @@ main { display: block; padding-bottom: calc(var(--space-7) + var(--bar-h)); }
 .pdp-frame svg { object-position: 50% 50%; }
 .pdp-info { display: grid; gap: var(--space-2); align-content: start; min-width: 0; }
 .pdp-title { font-size: var(--step-3); line-height: 1.2; }
+.pdp-inspired { color: var(--gold-ink); font-weight: 600; }
 .pdp-type { color: var(--ink-2); }
 .pdp-character { font-size: var(--step-1); color: var(--gold-ink); font-weight: 600; }
 .pdp-desc { color: var(--ink-2); }
