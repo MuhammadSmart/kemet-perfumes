@@ -97,7 +97,7 @@
   function productHtml(r) {
     var p = D.products[r.id];
     var name = p[0], section = D.sections[p[1]], photo = p[2], sized = p[3], desc = p[4]; // 0 = the generic placeholder, not shown
-    var prices = p[6], character = p[7], family = p[8];
+    var prices = p[6], character = p[7], family = p[8], inspired = p[9];
     var size = r.size && prices[r.size] ? r.size : p[5];
     var price = prices[size];
     var media = photo
@@ -109,6 +109,7 @@
       '<div class="pdp-grid"><div class="pdp-media"><div class="pdp-frame"' + (photo ? "" : ' style="background:' + esc(D.artBg) + '"') + ">" + media + "</div></div>" +
       '<div class="pdp-info"><p class="card-kicker">' + esc(section[0]) + (family ? " · " + esc(family) : "") + "</p>" +
       '<h1 class="pdp-title">' + esc(name) + "</h1>" +
+      (inspired ? '<p class="pdp-inspired">مستوحى من عطر ' + esc(inspired) + "</p>" : "") +
       (sized ? '<p class="pdp-type">أو دو بارفان</p>' : "") +
       (character ? '<p class="pdp-character">' + esc(character) + "</p>" : "") +
       (desc ? '<p class="pdp-desc">' + esc(desc) + "</p>" : "") +

@@ -423,6 +423,7 @@ function ProductPage(props) {
           h("p", { className: "card-kicker" }, section.title, fam ? " · " + fam.title : "",
             p.tier === "legend" && h("span", { className: "tier-badge" }, tierTitle(p))),
           h(PageHeading, { className: "pdp-title" }, p.name),
+          p.inspired && h("p", { className: "pdp-inspired" }, "مستوحى من عطر " + p.inspired),
           p.sized && h("p", { className: "pdp-type" }, "أو دو بارفان"),
           p.character && h("p", { className: "pdp-character" }, p.character),
           p.desc !== GENERIC_DESC && h("p", { className: "pdp-desc" }, p.desc),
