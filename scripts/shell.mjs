@@ -137,6 +137,7 @@ export async function buildShell(root) {
       prices,
       p.character || 0,
       p.family ? (A.SCENT_FAMILIES.find((f) => f.id === p.family) || {}).title || 0 : 0,
+      p.inspired || 0,
     ];
   }
   const sections = {};
