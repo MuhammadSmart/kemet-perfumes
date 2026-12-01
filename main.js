@@ -15565,15 +15565,56 @@ Error generating stack: ` + i.message + `
     }
     
     // ---- WhatsApp messages (basket format is unchanged from the original site) ----
-    function orderMessage(entries) {
+    function orderMessage(entries, withInspired) {
       var totals = basketTotals(entries);
       return [
         "أهلاً، عايز أطلب من كيميت:"
       ].concat(entries.map(function (e) {
         return "• " + e.unit + " × " + toAr(e.q) + " = " + money(e.lo, e.hi);
-      })).concat([
+      }).reduce(function (a, line, i) {
+        a.push(line);
+        var p = entries[i].product;
+        if (withInspired && p.inspired) a.push("   مستوحى من عطر " + p.inspired);
+        return a;
+      }, [])).concat([
         "الإجمالي: " + money(totals.lo, totals.hi)
       ]).join("\n");
+    }
+    // Customer details asked before the order goes to WhatsApp (basket only).
+    var PAY_METHODS = [
+      { id: "before", label: "دفع مقدّم" },
+      { id: "cod", label: "الدفع عند الاستلام" },
+      { id: "bank", label: "تحويل بنكي" },
+      { id: "instapay", label: "إنستا باي" },
+      { id: "other", label: "طريقة تانية" }
+    ];
+    function digitsOnly(s) {
+      return String(s || "").replace(/[٠-٩]/g, function (d) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); }).replace(/\D/g, "");
+    }
+    function customerErrors(c) {
+      var e = {};
+      if (String(c.name || "").trim().split(/\s+/).filter(Boolean).length < 3) e.name = "اكتب الاسم ثلاثي.";
+      var d = digitsOnly(c.phone);
+      if (d.length < 10 || d.length > 15) e.phone = "اكتب رقم موبايل صحيح.";
+      if (String(c.address || "").trim().length < 8) e.address = "اكتب العنوان بالتفصيل.";
+      var em = String(c.email || "").trim();
+      if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) e.email = "اكتب إيميل صحيح، أو سيبه فاضي.";
+      if (!c.pay) e.pay = "اختار طريقة الدفع.";
+      else if (c.pay === "other" && !String(c.payOther || "").trim()) e.payOther = "اكتب طريقة الدفع اللي تناسبك.";
+      return e;
+    }
+    function customerLines(c) {
+      var pay = PAY_METHODS.filter(function (m) { return m.id === c.pay; })[0];
+      var payText = c.pay === "other" ? "طريقة تانية: " + String(c.payOther).trim() : pay ? pay.label : "";
+      return [
+        "",
+        "",
+        "بيانات الطلب:",
+        "الاسم: " + String(c.name).trim().replace(/\s+/g, " "),
+        "رقم التواصل: " + String(c.phone).trim(),
+        "العنوان: " + String(c.address).trim().replace(/\s*\n\s*/g, "، "),
+        "طريقة الدفع: " + payText
+      ].concat(String(c.email || "").trim() ? ["الإيميل: " + String(c.email).trim()] : []).join("\n");
     }
     function scentQuestion(p) {
       return "أهلاً، عايز أعرف ريحة " + p.name + " عاملة إزاي، والنوتات بتاعته إيه؟";
@@ -16179,6 +16220,13 @@ Error generating stack: ` + i.message + `
         }, h(Icon, { name: "plus", size: 18 })));
     }
     
+    function custField(key, label, control, error) {
+      return h("div", { className: "cust-field" + (error ? " has-error" : ""), key: key },
+        h("label", { htmlFor: "cust-" + key }, label),
+        control,
+        error && h("p", { id: "cust-" + key + "-err", className: "cust-msg" }, error));
+    }
+    
     function BasketDrawer(props) {
       var shop = useShop();
       var ref = useModal(props.open, props.onClose);
@@ -16202,6 +16250,17 @@ Error generating stack: ` + i.message + `
         var target = names[Math.min(i, names.length - 1)] || ref.current.querySelector("#basket-title");
         if (target) target.focus();
       }, [entries]);
+      var _c = useState({ name: "", phone: "", address: "", pay: "", payOther: "", email: "" }), cust = _c[0], setCust = _c[1];
+      var _t = useState(false), tried = _t[0], setTried = _t[1];
+      var errs = customerErrors(cust);
+      var valid = Object.keys(errs).length === 0;
+      var setField = function (k, v) { setCust(function (o) { var n = Object.assign({}, o); n[k] = v; return n; }); };
+      var tryOrder = function () {
+        setTried(true);
+        var first = ["name", "phone", "address", "pay", "payOther", "email"].filter(function (k) { return errs[k]; })[0];
+        var el = first && ref.current ? ref.current.querySelector("#cust-" + first) : null;
+        if (el) el.focus();
+      };
       var removeLine = function (e, i) {
         focusLine.current = i;
         shop.setQty(e.key, 0);
@@ -16239,12 +16298,25 @@ Error generating stack: ` + i.message + `
               h("p", { className: "basket-total" }, h("span", null, "الإجمالي"), h("b", null, money(totals.lo, totals.hi))),
               hasRange && h("p", { className: "fine" }, "سعر حجم ٥٠ مل بين ٣٥٠ و٤٠٠ جنيه، والمحل بيأكد السعر النهائي في الرد."),
               offerActive() && h("p", { className: "offer-note" }, h(Icon, { name: "gift", size: 16 }), h("span", null, offerTitle() + ". بيتخصم من الإجمالي ده في الرد على طلبك.")),
+              orderable.length > 0 && h("div", { className: "cust-form" },
+                h("h3", { className: "cust-title" }, "بياناتك علشان نكمّل الطلب"),
+                custField("name", "الاسم بالكامل (ثلاثي)", h("input", { id: "cust-name", type: "text", autoComplete: "name", value: cust.name, onChange: function (ev) { setField("name", ev.target.value); }, "aria-invalid": tried && errs.name ? "true" : undefined, "aria-describedby": tried && errs.name ? "cust-name-err" : undefined }), tried && errs.name),
+                custField("phone", "رقم الموبايل اللي هنكلمك عليه", h("input", { id: "cust-phone", type: "tel", inputMode: "tel", autoComplete: "tel", dir: "ltr", value: cust.phone, onChange: function (ev) { setField("phone", ev.target.value); }, "aria-invalid": tried && errs.phone ? "true" : undefined, "aria-describedby": tried && errs.phone ? "cust-phone-err" : undefined }), tried && errs.phone),
+                custField("address", "عنوان التوصيل", h("textarea", { id: "cust-address", rows: 2, autoComplete: "street-address", value: cust.address, onChange: function (ev) { setField("address", ev.target.value); }, "aria-invalid": tried && errs.address ? "true" : undefined, "aria-describedby": tried && errs.address ? "cust-address-err" : undefined }), tried && errs.address),
+                custField("pay", "طريقة الدفع", h("select", { id: "cust-pay", value: cust.pay, onChange: function (ev) { setField("pay", ev.target.value); }, "aria-invalid": tried && errs.pay ? "true" : undefined, "aria-describedby": tried && errs.pay ? "cust-pay-err" : undefined },
+                  h("option", { value: "" }, "اختار…"),
+                  PAY_METHODS.map(function (m) { return h("option", { key: m.id, value: m.id }, m.label); })), tried && errs.pay),
+                cust.pay === "other" && custField("payOther", "اكتب طريقة الدفع", h("input", { id: "cust-payOther", type: "text", value: cust.payOther, onChange: function (ev) { setField("payOther", ev.target.value); }, "aria-invalid": tried && errs.payOther ? "true" : undefined, "aria-describedby": tried && errs.payOther ? "cust-payOther-err" : undefined }), tried && errs.payOther),
+                custField("email", "الإيميل (Gmail) - اختياري", h("input", { id: "cust-email", type: "email", inputMode: "email", autoComplete: "email", dir: "ltr", placeholder: "name@gmail.com", value: cust.email, onChange: function (ev) { setField("email", ev.target.value); }, "aria-invalid": tried && errs.email ? "true" : undefined, "aria-describedby": tried && errs.email ? "cust-email-err" : undefined }), tried && errs.email)),
               orderable.length > 0
-                ? h(WhatsAppLink, {
-                  message: orderMessage(orderable) + offerNote(), className: "btn btn-primary btn-block",
-                  event: { name: "whatsapp-order", data: { source: "basket", lines: orderable.length, items: totals.qty, total_min: totals.lo, total_max: totals.hi } }
-                }, "ابعت الطلب على واتساب")
+                ? (valid
+                  ? h(WhatsAppLink, {
+                    message: orderMessage(orderable, true) + customerLines(cust), className: "btn btn-primary btn-block",
+                    event: { name: "whatsapp-order", data: { source: "basket", lines: orderable.length, items: totals.qty, total_min: totals.lo, total_max: totals.hi, pay: cust.pay } }
+                  }, "ابعت الطلب على واتساب")
+                  : h("button", { type: "button", className: "btn btn-primary btn-block", onClick: tryOrder }, h(Icon, { name: "chat" }), h("span", null, "ابعت الطلب على واتساب")))
                 : h("p", { className: "fine" }, "مفيش منتجات متاحة في السلة."),
+              tried && !valid && h("p", { className: "cust-error", role: "alert" }, "كمّل البيانات الناقصة فوق وبعدين ابعت الطلب."),
               h("p", { className: "fine" }, "الطلب بيتبعت رسالة جاهزة لواتساب المحل، ومفيش دفع على الموقع. المحل بيرد عليك بالتفاصيل."),
               h("div", { className: "basket-actions" },
                 h("button", { type: "button", className: "link-btn", onClick: close }, "كمّل تسوّق"),
@@ -16842,7 +16914,7 @@ Error generating stack: ` + i.message + `
         shop.add(p, size, qty);
         setAdded(true);
       };
-      var directOrder = orderMessage(basketEntries((function () { var b = {}; b[p.id + ":" + size] = qty; return b; })())) + offerNote();
+      var directOrder = orderMessage(basketEntries((function () { var b = {}; b[p.id + ":" + size] = qty; return b; })()), true);
     
       return h("main", { id: "main", className: "pdp" },
         h("div", { className: "wrap" },
