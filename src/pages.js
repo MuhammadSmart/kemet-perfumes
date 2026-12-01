@@ -389,6 +389,18 @@ function ProductPage(props) {
   var _sz = useState(initial), size = _sz[0], setSize = _sz[1];
   var _q = useState(1), qty = _q[0], setQty = _q[1];
   var _a = useState(false), added = _a[0], setAdded = _a[1];
+  var _fo = useState(false), formOpen = _fo[0], setFormOpen = _fo[1];
+  var _fc = useState({ name: "", phone: "", address: "", pay: "", payOther: "", email: "" }), cust = _fc[0], setCust = _fc[1];
+  var _ft = useState(false), tried = _ft[0], setTried = _ft[1];
+  var custErrs = customerErrors(cust);
+  var custValid = Object.keys(custErrs).length === 0;
+  var setCustField = function (k, v) { setCust(function (o) { var n = Object.assign({}, o); n[k] = v; return n; }); };
+  var tryDirect = function () {
+    setTried(true);
+    var first = ["name", "phone", "address", "pay", "payOther", "email"].filter(function (k) { return custErrs[k]; })[0];
+    var el = first ? document.getElementById("pcust-" + first) : null;
+    if (el) el.focus();
+  };
   useEffect(function () { setSize(initial); setQty(1); setAdded(false); }, [route.id]);
   useEffect(function () {
     if (!added) return;
@@ -442,10 +454,17 @@ function ProductPage(props) {
                   h("button", { type: "button", className: "btn btn-primary btn-large buy-add", onClick: addToBasket },
                     added ? h(Fragment, null, h(Icon, { name: "check", size: 20 }), "اتضاف للسلة") : h(Fragment, null, "أضف للسلة", h("span", { className: "buy-add-price" }, money(r.lo, r.hi))))),
                 added && h("button", { type: "button", className: "text-link buy-review", onClick: shop.openBasket }, "راجع السلة وابعت الطلب"),
-                h(WhatsAppLink, {
-                  message: directOrder, className: "btn btn-secondary btn-block",
-                  event: { name: "whatsapp-order", data: { source: "product", product: p.id, size: size, items: qty, total_min: r.lo, total_max: r.hi } }
-                }, "اطلبه دلوقتي على واتساب"))
+                !formOpen && h("button", { type: "button", className: "btn btn-secondary btn-block", onClick: function () { setFormOpen(true); } }, h(Icon, { name: "chat" }), h("span", null, "اطلبه دلوقتي على واتساب")),
+                formOpen && h("div", { className: "direct-order" },
+                  h(CustomerForm, { cust: cust, errs: custErrs, tried: tried, setField: setCustField, prefix: "pcust" }),
+                  custValid
+                    ? h(WhatsAppLink, {
+                      message: directOrder + customerLines(cust), className: "btn btn-primary btn-block",
+                      event: { name: "whatsapp-order", data: { source: "product", product: p.id, size: size, items: qty, total_min: r.lo, total_max: r.hi, pay: cust.pay } }
+                    }, "ابعت الطلب على واتساب")
+                    : h("button", { type: "button", className: "btn btn-primary btn-block", onClick: tryDirect }, h(Icon, { name: "chat" }), h("span", null, "ابعت الطلب على واتساب")),
+                  tried && !custValid && h("p", { className: "cust-error", role: "alert" }, "كمّل البيانات الناقصة فوق وبعدين ابعت الطلب."),
+                  h("button", { type: "button", className: "link-btn", onClick: function () { setFormOpen(false); } }, "إلغاء")))
               : h("div", { className: "unavailable-note", role: "note" },
                 h("p", null, p.sized && p.available !== false ? "الحجم ده مش متاح حاليًا. اختار حجم تاني، أو اسأل عن ميعاد توفره." : "المنتج ده مش متاح حاليًا. اسأل عن ميعاد توفره."),
                 h(WhatsAppLink, { message: availabilityQuestion(p, size), event: { name: "whatsapp-question", data: { topic: "availability", product: p.id } } }, "اسأل عن التوفر"))),

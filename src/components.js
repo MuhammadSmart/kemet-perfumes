@@ -147,11 +147,28 @@ function QtyStepper(props) {
     }, h(Icon, { name: "plus", size: 18 })));
 }
 
-function custField(key, label, control, error) {
+function custField(pf, key, label, control, error) {
   return h("div", { className: "cust-field" + (error ? " has-error" : ""), key: key },
-    h("label", { htmlFor: "cust-" + key }, label),
+    h("label", { htmlFor: pf + "-" + key }, label),
     control,
-    error && h("p", { id: "cust-" + key + "-err", className: "cust-msg" }, error));
+    error && h("p", { id: pf + "-" + key + "-err", className: "cust-msg" }, error));
+}
+
+// Customer details form, shared by the basket and the product page.
+function CustomerForm(props) {
+  var cust = props.cust, errs = props.errs, tried = props.tried, setField = props.setField, pf = props.prefix;
+  var inv = function (k) { return { "aria-invalid": tried && errs[k] ? "true" : undefined, "aria-describedby": tried && errs[k] ? pf + "-" + k + "-err" : undefined }; };
+  var on = function (k) { return function (ev) { setField(k, ev.target.value); }; };
+  return h("div", { className: "cust-form" },
+    h("h3", { className: "cust-title" }, "بياناتك علشان نكمّل الطلب"),
+    custField(pf, "name", "الاسم بالكامل (ثلاثي)", h("input", Object.assign({ id: pf + "-name", type: "text", autoComplete: "name", value: cust.name, onChange: on("name") }, inv("name"))), tried && errs.name),
+    custField(pf, "phone", "رقم الموبايل اللي هنكلمك عليه", h("input", Object.assign({ id: pf + "-phone", type: "tel", inputMode: "tel", autoComplete: "tel", dir: "ltr", value: cust.phone, onChange: on("phone") }, inv("phone"))), tried && errs.phone),
+    custField(pf, "address", "عنوان التوصيل", h("textarea", Object.assign({ id: pf + "-address", rows: 2, autoComplete: "street-address", value: cust.address, onChange: on("address") }, inv("address"))), tried && errs.address),
+    custField(pf, "pay", "طريقة الدفع", h("select", Object.assign({ id: pf + "-pay", value: cust.pay, onChange: on("pay") }, inv("pay")),
+      h("option", { value: "" }, "اختار…"),
+      PAY_METHODS.map(function (m) { return h("option", { key: m.id, value: m.id }, m.label); })), tried && errs.pay),
+    cust.pay === "other" && custField(pf, "payOther", "اكتب طريقة الدفع", h("input", Object.assign({ id: pf + "-payOther", type: "text", value: cust.payOther, onChange: on("payOther") }, inv("payOther"))), tried && errs.payOther),
+    custField(pf, "email", "الإيميل (Gmail) - اختياري", h("input", Object.assign({ id: pf + "-email", type: "email", inputMode: "email", autoComplete: "email", dir: "ltr", placeholder: "name@gmail.com", value: cust.email, onChange: on("email") }, inv("email"))), tried && errs.email));
 }
 
 function BasketDrawer(props) {
@@ -225,16 +242,7 @@ function BasketDrawer(props) {
           h("p", { className: "basket-total" }, h("span", null, "الإجمالي"), h("b", null, money(totals.lo, totals.hi))),
           hasRange && h("p", { className: "fine" }, "سعر حجم ٥٠ مل بين ٣٥٠ و٤٠٠ جنيه، والمحل بيأكد السعر النهائي في الرد."),
           offerActive() && h("p", { className: "offer-note" }, h(Icon, { name: "gift", size: 16 }), h("span", null, offerTitle() + ". بيتخصم من الإجمالي ده في الرد على طلبك.")),
-          orderable.length > 0 && h("div", { className: "cust-form" },
-            h("h3", { className: "cust-title" }, "بياناتك علشان نكمّل الطلب"),
-            custField("name", "الاسم بالكامل (ثلاثي)", h("input", { id: "cust-name", type: "text", autoComplete: "name", value: cust.name, onChange: function (ev) { setField("name", ev.target.value); }, "aria-invalid": tried && errs.name ? "true" : undefined, "aria-describedby": tried && errs.name ? "cust-name-err" : undefined }), tried && errs.name),
-            custField("phone", "رقم الموبايل اللي هنكلمك عليه", h("input", { id: "cust-phone", type: "tel", inputMode: "tel", autoComplete: "tel", dir: "ltr", value: cust.phone, onChange: function (ev) { setField("phone", ev.target.value); }, "aria-invalid": tried && errs.phone ? "true" : undefined, "aria-describedby": tried && errs.phone ? "cust-phone-err" : undefined }), tried && errs.phone),
-            custField("address", "عنوان التوصيل", h("textarea", { id: "cust-address", rows: 2, autoComplete: "street-address", value: cust.address, onChange: function (ev) { setField("address", ev.target.value); }, "aria-invalid": tried && errs.address ? "true" : undefined, "aria-describedby": tried && errs.address ? "cust-address-err" : undefined }), tried && errs.address),
-            custField("pay", "طريقة الدفع", h("select", { id: "cust-pay", value: cust.pay, onChange: function (ev) { setField("pay", ev.target.value); }, "aria-invalid": tried && errs.pay ? "true" : undefined, "aria-describedby": tried && errs.pay ? "cust-pay-err" : undefined },
-              h("option", { value: "" }, "اختار…"),
-              PAY_METHODS.map(function (m) { return h("option", { key: m.id, value: m.id }, m.label); })), tried && errs.pay),
-            cust.pay === "other" && custField("payOther", "اكتب طريقة الدفع", h("input", { id: "cust-payOther", type: "text", value: cust.payOther, onChange: function (ev) { setField("payOther", ev.target.value); }, "aria-invalid": tried && errs.payOther ? "true" : undefined, "aria-describedby": tried && errs.payOther ? "cust-payOther-err" : undefined }), tried && errs.payOther),
-            custField("email", "الإيميل (Gmail) - اختياري", h("input", { id: "cust-email", type: "email", inputMode: "email", autoComplete: "email", dir: "ltr", placeholder: "name@gmail.com", value: cust.email, onChange: function (ev) { setField("email", ev.target.value); }, "aria-invalid": tried && errs.email ? "true" : undefined, "aria-describedby": tried && errs.email ? "cust-email-err" : undefined }), tried && errs.email)),
+          orderable.length > 0 && h(CustomerForm, { cust: cust, errs: errs, tried: tried, setField: setField, prefix: "cust" }),
           orderable.length > 0
             ? (valid
               ? h(WhatsAppLink, {
