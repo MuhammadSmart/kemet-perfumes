@@ -193,15 +193,56 @@ function hasNotes(p) {
 }
 
 // ---- WhatsApp messages (basket format is unchanged from the original site) ----
-function orderMessage(entries) {
+function orderMessage(entries, withInspired) {
   var totals = basketTotals(entries);
   return [
     "أهلاً، عايز أطلب من كيميت:"
   ].concat(entries.map(function (e) {
     return "• " + e.unit + " × " + toAr(e.q) + " = " + money(e.lo, e.hi);
-  })).concat([
+  }).reduce(function (a, line, i) {
+    a.push(line);
+    var p = entries[i].product;
+    if (withInspired && p.inspired) a.push("   مستوحى من عطر " + p.inspired);
+    return a;
+  }, [])).concat([
     "الإجمالي: " + money(totals.lo, totals.hi)
   ]).join("\n");
+}
+// Customer details asked before the order goes to WhatsApp (basket only).
+var PAY_METHODS = [
+  { id: "before", label: "دفع مقدّم" },
+  { id: "cod", label: "الدفع عند الاستلام" },
+  { id: "bank", label: "تحويل بنكي" },
+  { id: "instapay", label: "إنستا باي" },
+  { id: "other", label: "طريقة تانية" }
+];
+function digitsOnly(s) {
+  return String(s || "").replace(/[٠-٩]/g, function (d) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); }).replace(/\D/g, "");
+}
+function customerErrors(c) {
+  var e = {};
+  if (String(c.name || "").trim().split(/\s+/).filter(Boolean).length < 3) e.name = "اكتب الاسم ثلاثي.";
+  var d = digitsOnly(c.phone);
+  if (d.length < 10 || d.length > 15) e.phone = "اكتب رقم موبايل صحيح.";
+  if (String(c.address || "").trim().length < 8) e.address = "اكتب العنوان بالتفصيل.";
+  var em = String(c.email || "").trim();
+  if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) e.email = "اكتب إيميل صحيح، أو سيبه فاضي.";
+  if (!c.pay) e.pay = "اختار طريقة الدفع.";
+  else if (c.pay === "other" && !String(c.payOther || "").trim()) e.payOther = "اكتب طريقة الدفع اللي تناسبك.";
+  return e;
+}
+function customerLines(c) {
+  var pay = PAY_METHODS.filter(function (m) { return m.id === c.pay; })[0];
+  var payText = c.pay === "other" ? "طريقة تانية: " + String(c.payOther).trim() : pay ? pay.label : "";
+  return [
+    "",
+    "",
+    "بيانات الطلب:",
+    "الاسم: " + String(c.name).trim().replace(/\s+/g, " "),
+    "رقم التواصل: " + String(c.phone).trim(),
+    "العنوان: " + String(c.address).trim().replace(/\s*\n\s*/g, "، "),
+    "طريقة الدفع: " + payText
+  ].concat(String(c.email || "").trim() ? ["الإيميل: " + String(c.email).trim()] : []).join("\n");
 }
 function scentQuestion(p) {
   return "أهلاً، عايز أعرف ريحة " + p.name + " عاملة إزاي، والنوتات بتاعته إيه؟";

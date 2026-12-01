@@ -412,7 +412,7 @@ function ProductPage(props) {
     shop.add(p, size, qty);
     setAdded(true);
   };
-  var directOrder = orderMessage(basketEntries((function () { var b = {}; b[p.id + ":" + size] = qty; return b; })())) + offerNote();
+  var directOrder = orderMessage(basketEntries((function () { var b = {}; b[p.id + ":" + size] = qty; return b; })()), true);
 
   return h("main", { id: "main", className: "pdp" },
     h("div", { className: "wrap" },
