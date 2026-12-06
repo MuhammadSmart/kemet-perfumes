@@ -14303,7 +14303,7 @@ Error generating stack: ` + i.message + `
     
     // Every perfume is in one of two price tiers (its `tier` field).
     var PRICE_TIERS = {
-      basic: { title: "أساسي", s30: 250, s50: 400, s100: 650 },
+      basic: { title: "أساسي", s30: 300, s50: 450, s100: 700 },
       legend: { title: "أسطوري", s30: 350, s50: 550, s100: 850 }
     };
     // Price of each product without sizes (lotion, musk, freshener...).
