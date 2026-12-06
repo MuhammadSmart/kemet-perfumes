@@ -129,9 +129,9 @@ await test("WhatsApp order message keeps the original format", () => {
   assert.equal(msg, [
     "أهلاً، عايز أطلب من كيميت:",
     "• حورس ٥٠ مل × ٢ = ١١٠٠ جنيه",
-    "• رطب ٣٠ مل × ١ = ٢٥٠ جنيه",
+    "• رطب ٣٠ مل × ١ = ٣٠٠ جنيه",
     "• مسك فانيلا × ١ = ١٢٠ جنيه",
-    "الإجمالي: ١٤٧٠ جنيه",
+    "الإجمالي: ١٥٢٠ جنيه",
   ].join("\n"));
 });
 
@@ -220,12 +220,12 @@ await test("opening offer: shows until its end date and adds a line to orders", 
 
 await test("prices: two tiers, every perfume in one, default size", () => {
   assert.deepEqual(JSON.parse(JSON.stringify(K.PRICE_TIERS)), {
-    basic: { title: "أساسي", s30: 250, s50: 400, s100: 650 },
+    basic: { title: "أساسي", s30: 300, s50: 450, s100: 700 },
     legend: { title: "أسطوري", s30: 350, s50: 550, s100: 850 },
   });
   for (const p of K.products.filter((x) => x.sized)) assert.ok(K.PRICE_TIERS[p.tier], `${p.id}: no price tier`);
   const byId = (id) => K.products.find((p) => p.id === id);
-  assert.equal(K.priceLabel(byId("rotab"), "s100"), "٦٥٠ جنيه");
+  assert.equal(K.priceLabel(byId("rotab"), "s100"), "٧٠٠ جنيه");
   assert.equal(K.priceLabel(byId("horus"), "s30"), "٣٥٠ جنيه");
   assert.equal(K.fromPrice(byId("horus")), 350);
   assert.equal(K.priceLabel(byId("musk-vanilla"), "std"), "١٢٠ جنيه");
