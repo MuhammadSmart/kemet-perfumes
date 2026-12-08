@@ -14294,13 +14294,6 @@ Error generating stack: ` + i.message + `
     var SHOP_MAPS_URL = "https://www.google.com/maps/search/?api=1&query=" +
       encodeURIComponent("279د حدائق الأهرام البوابة الثانية الجديدة، الجيزة");
     
-    // Opening offer. Announced on the homepage and in the basket, and added as a line
-    // to every WhatsApp order; prices on the site stay as they are and the shop takes
-    // the discount off when it replies. `endsOn` = the last day it applies
-    // ("YYYY-MM-DD"); after it the offer disappears by itself (null = no end date).
-    // Set percent to 0 to turn it off.
-    var OFFER = { label: "عرض الافتتاح", percent: 20, endsOn: null };
-    
     // Every perfume is in one of two price tiers (its `tier` field).
     var PRICE_TIERS = {
       basic: { title: "أساسي", s30: 300, s50: 450, s100: 700 },
@@ -15389,29 +15382,6 @@ Error generating stack: ` + i.message + `
       return lo === hi ? toAr(lo) + " جنيه" : toAr(lo) + " - " + toAr(hi) + " جنيه";
     }
     
-    var AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
-    function offerActive(now) {
-      if (!OFFER || !OFFER.percent) return false;
-      if (!OFFER.endsOn) return true;
-      var d = now || new Date();
-      var pad = function (n) { return (n < 10 ? "0" : "") + n; };
-      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) <= OFFER.endsOn;
-    }
-    // "عرض الافتتاح: خصم ٢٠٪ على كل المنتجات"
-    function offerTitle() {
-      return OFFER.label + ": خصم " + toAr(OFFER.percent) + "٪ على كل المنتجات";
-    }
-    // "لحد ٣١ ديسمبر" (empty when there is no end date)
-    function offerUntil() {
-      if (!OFFER.endsOn) return "";
-      var parts = OFFER.endsOn.split("-");
-      return "لحد " + toAr(+parts[2]) + " " + AR_MONTHS[+parts[1] - 1];
-    }
-    // Line added to WhatsApp orders while the offer runs, so the shop applies it.
-    function offerNote() {
-      return offerActive() ? "\n" + offerTitle() : "";
-    }
-    
     // The shop's number for display ("+20 103 687 0525") and for tap-to-call.
     function phoneDisplay() {
       return "+" + WA_NUMBER.slice(0, 2) + " " + WA_NUMBER.slice(2, 5) + " " + WA_NUMBER.slice(5, 8) + " " + WA_NUMBER.slice(8);
@@ -16317,7 +16287,6 @@ Error generating stack: ` + i.message + `
             h("div", { className: "drawer-foot basket-foot" },
               h("p", { className: "basket-total" }, h("span", null, "الإجمالي"), h("b", null, money(totals.lo, totals.hi))),
               hasRange && h("p", { className: "fine" }, "سعر حجم ٥٠ مل بين ٣٥٠ و٤٠٠ جنيه، والمحل بيأكد السعر النهائي في الرد."),
-              offerActive() && h("p", { className: "offer-note" }, h(Icon, { name: "gift", size: 16 }), h("span", null, offerTitle() + ". بيتخصم من الإجمالي ده في الرد على طلبك.")),
               orderable.length > 0 && h(CustomerForm, { cust: cust, errs: errs, tried: tried, setField: setField, prefix: "cust" }),
               orderable.length > 0
                 ? (valid
@@ -16561,12 +16530,6 @@ Error generating stack: ` + i.message + `
       var others = SECTIONS.filter(function (s) { return s.id !== "women" && s.id !== "men" && s.id !== "unisex"; });
       return h("main", { id: "main", className: "home" },
         h("section", { className: "hero", "aria-labelledby": "hero-title" },
-          // Opening offer (OFFER in src/catalog.js); hides itself after its end date.
-          offerActive() && h("div", { className: "wrap" },
-            h("p", { className: "offer-strip" },
-              h(Icon, { name: "gift", size: 20 }),
-              h("span", null, h("b", null, offerTitle()), offerUntil() ? " " + offerUntil() : "",
-                h("span", { className: "offer-strip-note" }, "الخصم بيتحسب في الرد على طلبك على واتساب.")))),
           h("div", { className: "wrap hero-inner" },
             h("div", { className: "hero-media" },
               // A gilded 3D frame (assets/img/frame-gold.webp, rendered by scripts/frame3d.py).
