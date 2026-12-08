@@ -27,13 +27,6 @@ var SHOP_ADDRESS = "٢٧٩د حدائق الأهرام، البوابة الثا
 var SHOP_MAPS_URL = "https://www.google.com/maps/search/?api=1&query=" +
   encodeURIComponent("279د حدائق الأهرام البوابة الثانية الجديدة، الجيزة");
 
-// Opening offer. Announced on the homepage and in the basket, and added as a line
-// to every WhatsApp order; prices on the site stay as they are and the shop takes
-// the discount off when it replies. `endsOn` = the last day it applies
-// ("YYYY-MM-DD"); after it the offer disappears by itself (null = no end date).
-// Set percent to 0 to turn it off.
-var OFFER = { label: "عرض الافتتاح", percent: 20, endsOn: null };
-
 // Every perfume is in one of two price tiers (its `tier` field).
 var PRICE_TIERS = {
   basic: { title: "أساسي", s30: 300, s50: 450, s100: 700 },

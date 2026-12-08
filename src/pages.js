@@ -48,12 +48,6 @@ function HomePage() {
   var others = SECTIONS.filter(function (s) { return s.id !== "women" && s.id !== "men" && s.id !== "unisex"; });
   return h("main", { id: "main", className: "home" },
     h("section", { className: "hero", "aria-labelledby": "hero-title" },
-      // Opening offer (OFFER in src/catalog.js); hides itself after its end date.
-      offerActive() && h("div", { className: "wrap" },
-        h("p", { className: "offer-strip" },
-          h(Icon, { name: "gift", size: 20 }),
-          h("span", null, h("b", null, offerTitle()), offerUntil() ? " " + offerUntil() : "",
-            h("span", { className: "offer-strip-note" }, "الخصم بيتحسب في الرد على طلبك على واتساب.")))),
       h("div", { className: "wrap hero-inner" },
         h("div", { className: "hero-media" },
           // A gilded 3D frame (assets/img/frame-gold.webp, rendered by scripts/frame3d.py).

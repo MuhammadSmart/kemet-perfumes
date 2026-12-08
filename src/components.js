@@ -241,7 +241,6 @@ function BasketDrawer(props) {
         h("div", { className: "drawer-foot basket-foot" },
           h("p", { className: "basket-total" }, h("span", null, "الإجمالي"), h("b", null, money(totals.lo, totals.hi))),
           hasRange && h("p", { className: "fine" }, "سعر حجم ٥٠ مل بين ٣٥٠ و٤٠٠ جنيه، والمحل بيأكد السعر النهائي في الرد."),
-          offerActive() && h("p", { className: "offer-note" }, h(Icon, { name: "gift", size: 16 }), h("span", null, offerTitle() + ". بيتخصم من الإجمالي ده في الرد على طلبك.")),
           orderable.length > 0 && h(CustomerForm, { cust: cust, errs: errs, tried: tried, setField: setField, prefix: "cust" }),
           orderable.length > 0
             ? (valid
