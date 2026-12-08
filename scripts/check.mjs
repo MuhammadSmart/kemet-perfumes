@@ -37,7 +37,7 @@ const sandbox = {
 };
 vm.createContext(sandbox);
 const code = (await read("src/catalog.js")) + "\n" + (await read("src/lib.js")) + "\n" + (await read("src/analytics.js")) +
-  "\n;globalThis.__k = { ANALYTICS, analyticsUrl, OFFER, offerActive, offerNote, offerUntil, SCENT_PROFILES, SCENT_MATCH, matchPerfume, NOTE_GLOSSARY, ACCORDS, SCENT_FAMILIES, products, SECTIONS, PRICE_TIERS, STD_PRICE, PERFUME_SIZES, WA_NUMBER, orderMessage, basketEntries, sanitizeBasket, parseRoute, collectionHash, money, toAr, priceRange, priceLabel, fromPrice, defaultSize };";
+  "\n;globalThis.__k = { ANALYTICS, analyticsUrl, SCENT_PROFILES, SCENT_MATCH, matchPerfume, NOTE_GLOSSARY, ACCORDS, SCENT_FAMILIES, products, SECTIONS, PRICE_TIERS, STD_PRICE, PERFUME_SIZES, WA_NUMBER, orderMessage, basketEntries, sanitizeBasket, parseRoute, collectionHash, money, toAr, priceRange, priceLabel, fromPrice, defaultSize };";
 vm.runInContext(code, sandbox);
 const K = sandbox.__k;
 
@@ -205,17 +205,14 @@ await test("perfume matching: hashed keys only, real products, everyday words ma
   }
 });
 
-await test("opening offer: shows until its end date and adds a line to orders", () => {
-  const saved = K.OFFER.endsOn;
-  try {
-    K.OFFER.endsOn = "2026-12-31";
-    assert.equal(K.offerActive(new Date(2026, 11, 31, 23, 0)), true);
-    assert.equal(K.offerActive(new Date(2027, 0, 1, 0, 30)), false);
-    assert.equal(K.offerUntil(), "لحد ٣١ ديسمبر");
-    K.OFFER.endsOn = null;
-    assert.equal(K.offerActive(new Date(2030, 0, 1)), K.OFFER.percent > 0);
-  } finally { K.OFFER.endsOn = saved; }
-  if (K.offerActive()) assert.match(K.offerNote(), /^\n.+خصم ٢٠٪ على كل المنتجات$/);
+await test("no discount or offer wording ships", async () => {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+  for (const f of ["index.html", "main.js", "main.css"]) {
+    const text = await readFile(path.join(root, f), "utf8");
+    for (const word of ["خصم", "٪", "عرض الافتتاح", "discount"]) {
+      assert.ok(!text.includes(word), `${f} still mentions ${word}`);
+    }
+  }
 });
 
 await test("prices: two tiers, every perfume in one, default size", () => {
