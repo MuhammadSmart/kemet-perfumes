@@ -10,16 +10,6 @@
    torus moulding bound with ribbon. Drawn here with CSS only. */
 .hero { padding-block: var(--space-4) var(--space-6); overflow-x: clip; }
 .hero-inner { display: grid; gap: var(--space-5); }
-/* Opening offer strip at the top of the homepage. */
-.offer-strip {
-  display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-5);
-  padding: var(--space-3) var(--space-4); border-radius: var(--radius);
-  background: var(--cobalt-deep); color: var(--on-cobalt); border: 1px solid var(--gold);
-}
-.offer-strip .icon { flex: none; color: var(--gold-light); }
-.offer-strip b { color: var(--gold-light); }
-.offer-strip-note { display: block; font-size: var(--step--1); color: var(--on-cobalt-2); }
-@media (min-width: 720px) { .offer-strip { justify-content: center; text-align: center; } .offer-strip-note { display: inline; margin-inline-start: var(--space-2); } }
 .hero-media { position: relative; --frame-w: min(88%, 380px); }
 /* Gilded 3D frame: a rendered moulding (outer bead, cove, carved reed frieze, inner
    bead) laid round the photo with border-image, so it fits the square phone crop and
