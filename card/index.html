@@ -23,13 +23,13 @@ address span { display: block; }
 .button:first-of-type { background: #e3c67a; color: #231c14; }
 .button:focus-visible { outline: 3px solid #f5efe4; outline-offset: 3px; }
 .social { display: flex; justify-content: center; gap: 0.75rem; margin-top: 1.25rem; }
-.social a { min-height: 2.75rem; padding: 0.5rem 1rem; border: 1px solid #b8913f; border-radius: 999px; color: #e3c67a; font-size: 0.9375rem; text-decoration: none; }
+.social a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid #b8913f; border-radius: 50%; }
 .social a:focus-visible { outline: 3px solid #f5efe4; outline-offset: 3px; }
 </style>
 </head>
 <body>
 <main>
-  <h1><img class="logo" src="logo.png" width="570" height="432" alt="KEMET — Every note tells a story"></h1>
+  <h1><img class="logo" src="logo.png" width="814" height="616" alt="KEMET — Every note tells a story"></h1>
   <p class="name">عطور كيميت</p>
   <address><span>٢٧٩د — البوابة التانية الجديدة</span><span>أحمس — حدائق الأهرام</span></address>
   <p class="phone" dir="ltr">01036870525</p>
@@ -37,8 +37,8 @@ address span { display: block; }
   <a class="button" href="tel:+201036870525">اتصل بالمتجر</a>
   <a class="button" href="https://kemet-perfumes.pages.dev/">زيارة موقع كيميت</a>
   <nav class="social" aria-label="صفحاتنا">
-    <a href="https://www.facebook.com/share/1Spfu7BqLk/" target="_blank" rel="noopener">فيسبوك</a>
-    <a href="https://www.tiktok.com/@kemettperfume" target="_blank" rel="noopener">تيك توك</a>
+    <a href="https://www.facebook.com/share/1Spfu7BqLk/" target="_blank" rel="noopener" aria-label="فيسبوك"><img src="facebook.svg" width="22" height="22" alt=""></a>
+    <a href="https://www.tiktok.com/@kemettperfume" target="_blank" rel="noopener" aria-label="تيك توك"><img src="tiktok.svg" width="22" height="22" alt=""></a>
   </nav>
 </main>
 </body>
